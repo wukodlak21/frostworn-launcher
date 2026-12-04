@@ -1,4 +1,19 @@
-# Oracle-Lite
+# Frostworn Launcher
+
+Game launcher for the Frostworn World of Warcraft 3.3.5a server: downloads and verifies the game client (Standard and HD), keeps it up to date and starts the game.
+
+## Credits
+
+Based on **Oracle-Lite** by [CodebyVision](https://github.com/CodebyVision) (CyberMist2), used and released under the MIT License with the author's permission (December 2026). Thank you!
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled Philosopher font is licensed under the SIL Open Font License 1.1 (`Fonts/OFL.txt`); Newtonsoft.Json under the MIT License.
+
+---
+
+## Original Oracle-Lite setup notes
+
 
 ![image](https://github.com/CodebyVision/Oracle-Lite/assets/7664922/4a52b892-294c-41cd-96e8-8c1d8625ddd0)
 
