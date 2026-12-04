@@ -10,6 +10,10 @@ Based on **Oracle-Lite** by [CodebyVision](https://github.com/CodebyVision) (Cyb
 
 MIT, see [LICENSE](LICENSE). The bundled Philosopher font is licensed under the SIL Open Font License 1.1 (`Fonts/OFL.txt`); Newtonsoft.Json under the MIT License.
 
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). See the [Code signing policy](CODE_SIGNING_POLICY.md) and [Privacy policy](PRIVACY.md).
+
 ---
 
 ## Original Oracle-Lite setup notes
