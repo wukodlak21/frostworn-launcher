@@ -435,6 +435,8 @@ namespace Oracle_Lite
                 OpenPatchNotes();
             if (page == "About")
                 OpenAbout();
+            if (page == "ReportBug")
+                OpenReportBug();
 
             // Keep the menu in step when a screen is opened from code (e.g. "All news").
             // Report Bug has no tab of its own, so no tab stays selected for it.
