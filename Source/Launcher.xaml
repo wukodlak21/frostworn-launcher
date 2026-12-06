@@ -85,7 +85,6 @@
                         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                             <Button x:Name="ButtonCommunity" Content="Discord" Style="{StaticResource FwHeaderButton}" Click="ButtonCommunity_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
                             <Button x:Name="ButtonVote" Content="Vote" Style="{StaticResource FwHeaderButton}" Click="ButtonVote_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
-                            <Button x:Name="ButtonDonate" Content="Donate" Style="{StaticResource FwHeaderButton}" Click="ButtonDonate_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
                             <Button x:Name="ButtonReportBug" Style="{StaticResource FwHeaderButton}" BorderBrush="{StaticResource Fw.Red}" Click="ButtonReportBug_Click" WindowChrome.IsHitTestVisibleInChrome="True">
                                 <StackPanel Orientation="Horizontal">
                                     <Path Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Fw.Red}" StrokeThickness="2" Margin="0,0,6,0" VerticalAlignment="Center"
