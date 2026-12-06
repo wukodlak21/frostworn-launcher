@@ -135,6 +135,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Resources\Styles\Frostworn.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Styles\ProgressBars.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -142,6 +146,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Library\Animations.cs" />
+    <Compile Include="Library\Snowfall.cs" />
     <Compile Include="Library\Api_Caller.cs" />
     <Compile Include="Library\Bug_Shots.cs" />
     <Compile Include="Library\ChunkedDownloader.cs" />
@@ -205,6 +210,15 @@
     <Resource Include="Resources\artworks\artwork1.png" />
   </ItemGroup>
   <ItemGroup>
+    <Resource Include="Resources\frostworn\bg_frostwyrm.jpg" />
+    <Resource Include="Resources\frostworn\bg_icecrown.jpg" />
+    <Resource Include="Resources\frostworn\bg_saron.jpg" />
+    <Resource Include="Resources\frostworn\bg_sindragosa.jpg" />
+    <Resource Include="Resources\frostworn\frost.png" />
+    <Resource Include="Resources\frostworn\logo.png" />
+    <Resource Include="Resources\frostworn\snow_far.png" />
+    <Resource Include="Resources\frostworn\snow_mid.png" />
+    <Resource Include="Resources\frostworn\snow_near.png" />
     <Resource Include="Resources\gear_icon.png" />
   </ItemGroup>
   <ItemGroup>

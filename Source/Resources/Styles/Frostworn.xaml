@@ -1,0 +1,205 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Launcher 2.0 look (approved mockup 05.12.2026): translucent panels, icy borders,
+         light frost on panel edges, gold accent, Chimera red. -->
+
+    <FontFamily x:Key="FwSerif">/FrostwornLauncher;component/Resources/Fonts/#Philosopher</FontFamily>
+    <FontFamily x:Key="FwMono">Consolas</FontFamily>
+
+    <SolidColorBrush x:Key="Fw.Window" Color="#FF0E0D10"/>
+    <SolidColorBrush x:Key="Fw.Panel" Color="#B817151B"/>
+    <SolidColorBrush x:Key="Fw.PanelStrong" Color="#CC17151B"/>
+    <SolidColorBrush x:Key="Fw.Bar" Color="#9E0B0A0D"/>
+    <SolidColorBrush x:Key="Fw.BarStrong" Color="#B30B0A0D"/>
+    <SolidColorBrush x:Key="Fw.IceBorder" Color="#24BEE1FF"/>
+    <SolidColorBrush x:Key="Fw.Line" Color="#FF292531"/>
+    <SolidColorBrush x:Key="Fw.LineStrong" Color="#FF4A4458"/>
+    <SolidColorBrush x:Key="Fw.Text" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Fw.TextSoft" Color="#FFC9C7CE"/>
+    <SolidColorBrush x:Key="Fw.TextDim" Color="#FFA9A7AE"/>
+    <SolidColorBrush x:Key="Fw.TextFaint" Color="#FF6E6B76"/>
+    <SolidColorBrush x:Key="Fw.Gold" Color="#FFD9A441"/>
+    <SolidColorBrush x:Key="Fw.GoldHover" Color="#FFF0C46A"/>
+    <SolidColorBrush x:Key="Fw.Red" Color="#FFE0483E"/>
+    <SolidColorBrush x:Key="Fw.Green" Color="#FF21A843"/>
+    <SolidColorBrush x:Key="Fw.Track" Color="#FF221F28"/>
+
+    <!-- Frost texture, faded towards the middle so only the panel edges look iced over -->
+    <ImageBrush x:Key="Fw.FrostTile" ImageSource="/FrostwornLauncher;component/Resources/frostworn/frost.png"
+                TileMode="Tile" Viewport="0,0,300,300" ViewportUnits="Absolute" Stretch="Fill" Opacity="0.3"/>
+    <RadialGradientBrush x:Key="Fw.FrostMask" Center="0.5,0.5" GradientOrigin="0.5,0.5" RadiusX="0.5" RadiusY="0.5">
+        <GradientStop Color="#00000000" Offset="0"/>
+        <GradientStop Color="#00000000" Offset="0.78"/>
+        <GradientStop Color="#FF000000" Offset="1"/>
+    </RadialGradientBrush>
+
+    <!-- Panel with icy border + frost on the edges. Usage: <ContentControl Style="{StaticResource FwPanel}"> -->
+    <Style x:Key="FwPanel" TargetType="{x:Type ContentControl}">
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="Background" Value="{StaticResource Fw.Panel}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Fw.IceBorder}"/>
+        <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type ContentControl}">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+                        <Grid>
+                            <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Fw.FrostTile}" OpacityMask="{StaticResource Fw.FrostMask}" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Small grey caps heading inside panels (SERVER STATUS, MOST WANTED...) -->
+    <Style x:Key="FwPanelTitle" TargetType="{x:Type TextBlock}">
+        <Setter Property="FontFamily" Value="{StaticResource FwMono}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Foreground" Value="{StaticResource Fw.TextDim}"/>
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <!-- Main menu tab (Home, News, ...) - checked = white text + gold underline -->
+    <Style x:Key="FwNavTab" TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="{StaticResource Fw.TextDim}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FwSerif}"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,22,0"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Grid Background="Transparent">
+                        <StackPanel VerticalAlignment="Center">
+                            <ContentPresenter HorizontalAlignment="Center"/>
+                            <Rectangle x:Name="underline" Height="2" Margin="0,4,0,0" Fill="{StaticResource Fw.Gold}" Visibility="Hidden"/>
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+                            <Setter TargetName="underline" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Outlined small button (Discord, Vote, Donate, Report Bug) -->
+    <Style x:Key="FwHeaderButton" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Fw.Line}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontFamily" Value="{StaticResource FwSerif}"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Padding" Value="14,7"/>
+        <Setter Property="Margin" Value="8,0,0,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#1FFFFFFF"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Foreground" Value="{StaticResource Fw.TextFaint}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Minimize / close in the title bar -->
+    <Style x:Key="FwWindowButton" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="#FF868687"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="Width" Value="32"/>
+        <Setter Property="Height" Value="32"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="4">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="#1FFFFFFF"/>
+                            <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Gold filled call-to-action (Learn more, primary actions) -->
+    <Style x:Key="FwGoldButton" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="#FF17151B"/>
+        <Setter Property="Background" Value="{StaticResource Fw.Gold}"/>
+        <Setter Property="FontFamily" Value="{StaticResource FwSerif}"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="Padding" Value="18,10"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{StaticResource Fw.GoldHover}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="bd" Property="Background" Value="#FF26232D"/>
+                            <Setter Property="Foreground" Value="{StaticResource Fw.TextFaint}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Small round arrow on the hero card -->
+    <Style x:Key="FwArrowButton" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="{StaticResource Fw.TextSoft}"/>
+        <Setter Property="Width" Value="30"/>
+        <Setter Property="Height" Value="30"/>
+        <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="bd" Background="#990E0D10" BorderBrush="{StaticResource Fw.LineStrong}" BorderThickness="1" CornerRadius="15">
+                        <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Fw.Gold}"/>
+                            <Setter Property="Foreground" Value="{StaticResource Fw.Text}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

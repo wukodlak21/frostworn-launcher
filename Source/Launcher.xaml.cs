@@ -1,4 +1,4 @@
-using Oracle_Lite.Controllers;
+﻿using Oracle_Lite.Controllers;
 using Oracle_Lite.Dialogs;
 using Oracle_Lite.Library;
 using System;
@@ -100,6 +100,11 @@ namespace Oracle_Lite
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             ForceActivate();
+
+            // Launcher 2.0: light snow - two layers behind the panels, one in front
+            Snowfall.AddLayer(SnowBack, "snow_far.png", 0.40, 70, 9);
+            Snowfall.AddLayer(SnowBack, "snow_mid.png", 0.45, 40, 7);
+            Snowfall.AddLayer(SnowFront, "snow_near.png", 0.30, 24, 5);
 
             ButtonSettings.IsEnabled = false;
             ButtonCheckUpdates.IsEnabled = false;
@@ -366,6 +371,95 @@ namespace Oracle_Lite
             ButtonHDClient.IsEnabled = true;
         }
 
+        // ---------------- Launcher 2.0: screens ----------------
+
+        // One background per screen (approved 05.12.2026), already blurred and darkened.
+        private static readonly Dictionary<string, string> PageBackgrounds = new Dictionary<string, string>
+        {
+            { "Home", "bg_icecrown.jpg" },
+            { "News", "bg_saron.jpg" },
+            { "PatchNotes", "bg_icecrown.jpg" },
+            { "Addons", "bg_frostwyrm.jpg" },
+            { "Settings", "bg_sindragosa.jpg" },
+            { "About", "bg_sindragosa.jpg" },
+            { "ReportBug", "bg_saron.jpg" },
+        };
+
+        private string currentPage = "Home";
+
+        private void Nav_Checked(object sender, RoutedEventArgs e)
+        {
+            if (sender is FrameworkElement tab && tab.Tag is string page)
+                ShowPage(page);
+        }
+
+        /// <summary>Shows one screen (Home, News, PatchNotes, Addons, Settings, About, ReportBug).</summary>
+        public void ShowPage(string page)
+        {
+            // Nav_Checked also fires while the window is still being built
+            if (PagesHost == null || page == currentPage)
+                return;
+
+            FrameworkElement shown = null;
+            foreach (UIElement child in PagesHost.Children)
+            {
+                if (child is FrameworkElement el && el.Name.StartsWith("Page"))
+                {
+                    bool match = el.Name == "Page" + page;
+                    el.Visibility = match ? Visibility.Visible : Visibility.Collapsed;
+                    if (match)
+                        shown = el;
+                }
+            }
+            if (shown == null)
+                return;
+
+            if (PageBackgrounds.TryGetValue(page, out string bg))
+            {
+                var image = new System.Windows.Media.Imaging.BitmapImage(
+                    new Uri("pack://application:,,,/FrostwornLauncher;component/Resources/frostworn/" + bg));
+                PageBackground.Source = image;
+            }
+
+            Animations.FadeIn(shown, 250);
+            SocialsPopup.Visibility = Visibility.Collapsed;
+            currentPage = page;
+
+            // Keep the menu in step when a screen is opened from code (e.g. "All news").
+            // Report Bug has no tab of its own, so no tab stays selected for it.
+            // (currentPage is already set, so the Checked event below returns at once.)
+            foreach (var tab in new[] { NavHome, NavNews, NavPatchNotes, NavAddons, NavSettings, NavAbout })
+                tab.IsChecked = (string)tab.Tag == page;
+        }
+
+        private void ButtonReportBug_Click(object sender, RoutedEventArgs e)
+        {
+            ShowPage("ReportBug");
+        }
+
+        private void ButtonAllNews_Click(object sender, RoutedEventArgs e)
+        {
+            NavNews.IsChecked = true;
+        }
+
+        /// <summary>Puts a hover hint right above the button it belongs to.</summary>
+        private void PlaceHintAbove(FrameworkElement hint, FrameworkElement button)
+        {
+            try
+            {
+                hint.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Point p = button.TranslatePoint(new Point(0, 0), MainGrid);
+                double x = p.X + button.ActualWidth / 2 - hint.DesiredSize.Width / 2;
+                double y = p.Y - hint.DesiredSize.Height - 8;
+                x = Math.Max(8, Math.Min(x, MainGrid.ActualWidth - hint.DesiredSize.Width - 8));
+                hint.Margin = new Thickness(x, Math.Max(8, y), 0, 0);
+            }
+            catch
+            {
+                // only a hint - never break the button over it
+            }
+        }
+
         private void ButtonMinimize_Click(object sender, RoutedEventArgs e)
         {
             WindowState = WindowState.Minimized;
@@ -602,6 +696,7 @@ namespace Oracle_Lite
         private void ButtonSettings_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
         {
             SettingsPopup.TextHolder.Text = "Game Location";
+            PlaceHintAbove(SettingsPopup, ButtonSettings);
             Animations.FadeIn(SettingsPopup, 300);
         }
 
@@ -613,6 +708,7 @@ namespace Oracle_Lite
         private void ButtonCheckUpdates_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
         {
             CheckUpdatesPopup.TextHolder.Text = "Force check for updates";
+            PlaceHintAbove(CheckUpdatesPopup, ButtonCheckUpdates);
             Animations.FadeIn(CheckUpdatesPopup, 300);
         }
 

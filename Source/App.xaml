@@ -10,6 +10,7 @@
                 <ResourceDictionary  Source="Resources/Styles/Buttons.xaml"></ResourceDictionary>
                 <ResourceDictionary  Source="Resources/Styles/CheckBoxes.xaml"></ResourceDictionary>
                 <ResourceDictionary  Source="Resources/Styles/ProgressBars.xaml"></ResourceDictionary>
+                <ResourceDictionary  Source="Resources/Styles/Frostworn.xaml"></ResourceDictionary>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
