@@ -50,7 +50,7 @@ namespace Oracle_Lite.Library
         /// <summary>
         /// Writes the given CVars. Returns null when saved, otherwise a message for the player.
         /// </summary>
-        public static string Write(string gamePath, IDictionary<string, string> changes)
+        public static string Write(string gamePath, IDictionary<string, string> changes, bool keepHardware = true)
         {
             if (changes == null || changes.Count == 0)
                 return null;
@@ -71,7 +71,7 @@ namespace Oracle_Lite.Library
 
                 var all = new Dictionary<string, string>(changes, StringComparer.OrdinalIgnoreCase);
                 // without hwDetect 0 the game detects the hardware again on start and replaces the video settings
-                if (!lines.Any(l => IsSet(l, "hwDetect")))
+                if (keepHardware && !lines.Any(l => IsSet(l, "hwDetect")))
                     all["hwDetect"] = "0";
 
                 foreach (var pair in all)

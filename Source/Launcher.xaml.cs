@@ -637,6 +637,7 @@ namespace Oracle_Lite
 
         private void OnGameUpdateStopped(object sender, AsyncCompletedEventArgs e)
         {
+            MaintStopped();   // Launcher 2.0: a Maintenance check in progress ends here
             isUpdating = false;
             DownloadBar.Value = 0;
             PlayButton.Visibility = Visibility.Collapsed;

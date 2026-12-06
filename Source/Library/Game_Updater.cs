@@ -50,6 +50,9 @@ namespace Oracle_Lite.Library
         /// Returns true only if there is something new to download
         /// </summary>
         /// <returns>true or false</returns>
+        /// <summary>Launcher 2.0: true when the last UpdateList could not get the file list from the server.</summary>
+        public bool LastListFailed { get; private set; }
+
         public async Task<bool> UpdateList()
         {
             DownloadList.Clear();
@@ -57,6 +60,8 @@ namespace Oracle_Lite.Library
             TotalSizeDownloaded = 0;
 
             List<Newton_Workloader.GameFilesListResponse> gameFilesList = await Api_Caller.GameFilesListResponse();
+            // Launcher 2.0: "nothing to download" and "the file list could not be read" are not the same
+            LastListFailed = gameFilesList == null;
 
             if (gameFilesList != null)
             {

@@ -16,7 +16,7 @@ namespace Oracle_Lite
     /// <summary>
     /// Launcher 2.0 phase 3: Settings screen - side menu and the Game folder page
     /// (both clients: status, folder, Change / Open folder / Check files, free space).
-    /// Graphics / Display / Sound / Interface: Launcher.GameSettings.cs (phase 4); Maintenance comes in phase 6.
+    /// Graphics / Display / Sound / Interface: Launcher.GameSettings.cs (phase 4); Maintenance: Launcher.Maintenance.cs (phase 6).
     /// </summary>
     public partial class Launcher
     {
@@ -54,9 +54,10 @@ namespace Oracle_Lite
             bool game = IsGameSub(sub);
             SetFolder.Visibility = folder ? Visibility.Visible : Visibility.Collapsed;
             SetGame.Visibility = game ? Visibility.Visible : Visibility.Collapsed;
-            SetLater.Visibility = folder || game ? Visibility.Collapsed : Visibility.Visible;
-            SetLaterTitle.Text = (string)tab.Content;
-            Animations.FadeIn(folder ? (FrameworkElement)SetFolder : game ? (FrameworkElement)SetGame : SetLater, 200);
+            SetMaint.Visibility = sub == "Maintenance" ? Visibility.Visible : Visibility.Collapsed;
+            Animations.FadeIn(folder ? (FrameworkElement)SetFolder : game ? (FrameworkElement)SetGame : SetMaint, 200);
+            if (sub == "Maintenance")
+                OpenMaintenance();
             if (folder)
                 RefreshFolderPage();
             if (game)
@@ -212,10 +213,12 @@ namespace Oracle_Lite
             if (!checkToastPending && !addonsCheckPending)
                 return;
             string name = ClientPaths.IsHDFolder(S.GamePath) ? "HD client" : "Standard client";
-            string message = updatesFound
+            string message = gameUpdater.LastListFailed
+                ? $"{name}: the file list could not be loaded from the server. Check your internet connection and try again."
+                : updatesFound
                 ? $"{name}: {gameUpdater.FilesToDownload} file(s) need to be downloaded ({Extensions.SizeSuffix(gameUpdater.TotalSizeToDownload, 1)}). Press Update on Home."
                 : $"{name}: all files are fine.";
-            SayAddonsCheckResult(updatesFound ? message : name + ": Frostworn addons and all other files are up to date.");
+            SayAddonsCheckResult(updatesFound || gameUpdater.LastListFailed ? message : name + ": Frostworn addons and all other files are up to date.");
             if (!checkToastPending)
                 return;
             checkToastPending = false;

@@ -43,6 +43,9 @@ namespace Oracle_Lite
         {
             PreviewKeyDown += GameSettings_PreviewKeyDown;   // push-to-talk key capture (Settings › Sound)
             ClientPaths.Migrate();
+            // players must not keep the GM addon (old HD downloads); folders with ".owner" stay
+            string std = ClientPaths.Standard, hdPath = ClientPaths.HD;
+            Task.Run(() => { PlayerCleanup.Run(std); PlayerCleanup.Run(hdPath); });
             OpenGameSettings(settingsSub);                     // Settings opens on Graphics, like the mockup
 
             RowStandard.ChooseClicked += (s, e) => RowChoose(false);
@@ -62,7 +65,7 @@ namespace Oracle_Lite
 
             FillNewsCards();
 
-            rowTimer.Tick += (s, e) => { RefreshClientRows(); RefreshFolderPage(); };
+            rowTimer.Tick += (s, e) => { RefreshClientRows(); RefreshFolderPage(); RefreshMaintenance(); };
             rowTimer.Start();
             RefreshClientRows();
         }
@@ -554,6 +557,22 @@ namespace Oracle_Lite
         private void AfterUpdateCheck(bool updatesFound)
         {
             SayCheckResult(updatesFound);
+            if (maintActive)
+            {
+                MaintAfterCheck(updatesFound);   // Settings › Maintenance › Check both clients
+                return;
+            }
+            if (gameUpdater.LastListFailed)
+            {
+                // no file list: nothing is "verified", but PLAY still works (as in 1.x) - the file
+                // server being down must not keep players out of the game
+                if (pendingRepair)
+                    Custom_MessageBox.Show("The file list could not be loaded from the server, so nothing was checked. Check your internet connection and try again.",
+                        "Repair", MessageBoxButton.OK, MessageBoxImage.Warning);
+                pendingRepair = false;
+                StartPendingPlay();
+                return;
+            }
             if (updatesFound)
             {
                 verifiedPath = null;
@@ -576,6 +595,11 @@ namespace Oracle_Lite
         /// <summary>End of a finished update.</summary>
         private void AfterUpdateCompleted()
         {
+            if (maintActive)
+            {
+                MaintAfterRepair();
+                return;
+            }
             verifiedPath = S.GamePath;
             pendingRepair = false;
             StartPendingPlay();
@@ -609,6 +633,7 @@ namespace Oracle_Lite
                     {
                         if (Directory.Exists(cache))
                             await Task.Run(() => Directory.Delete(cache, true));
+                        RememberCacheCleared(ClientPaths.Same(gamepath, ClientPaths.HD));
                     }
                     catch
                     {
@@ -622,6 +647,7 @@ namespace Oracle_Lite
                     Custom_MessageBox.Show(localeProblem, "Classless realm", MessageBoxButton.OK, MessageBoxImage.Warning);
 
                 WriteRealmToConfig(gamepath, SelectedRealmKey, setLocale: localeProblem == null);
+                await Task.Run(() => PlayerCleanup.Run(gamepath));
                 // Launcher 2.0 phase 5: addons switched on the Addons screen, also for characters made since
                 AddonManager.ApplyRemembered(gamepath, ClientPaths.Same(gamepath, ClientPaths.HD), SelectedRealmKey, RealmName(SelectedRealmKey));
 
