@@ -181,6 +181,38 @@
   ],
   "launcher": [
     {
+      "title": "Launcher 2.0",
+      "date": "2026-12-06",
+      "realm": "Launcher",
+      "intro": "A brand new launcher.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "A new look: realms, news, server status and Most Wanted on one screen."
+        },
+        {
+          "tag": "NEW",
+          "text": "Settings for graphics, display, sound and interface, without starting the game."
+        },
+        {
+          "tag": "NEW",
+          "text": "Addons screen: switch addons on or off for each realm and client."
+        },
+        {
+          "tag": "NEW",
+          "text": "Report Bug: send a report with screenshots and see the team's answer and status live."
+        },
+        {
+          "tag": "IMPROVED",
+          "text": "Much faster file check, plus Repair and Maintenance for a client that won't start."
+        },
+        {
+          "tag": "NEW",
+          "text": "Welcome screen for new players, clear notices, and the launcher comes back when you close the game."
+        }
+      ]
+    },
+    {
       "title": "Launcher 1.4.1",
       "date": "2026-12-06",
       "realm": "Launcher",
