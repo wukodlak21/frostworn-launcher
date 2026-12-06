@@ -32,6 +32,9 @@
     <Setting Name="AddonChoices" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
+    <Setting Name="BugReports" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
+    </Setting>
     <Setting Name="SelectedRealm" Type="System.String" Scope="User">
       <Value Profile="(Default)">ICC</Value>
     </Setting>
