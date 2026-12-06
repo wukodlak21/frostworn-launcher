@@ -1,0 +1,1201 @@
+{
+ "Graphics": {
+  "title": "Graphics",
+  "desc": "Same as Video › Effects in the game, saved to the Config.wtf of the client you pick.",
+  "defaults": {
+   "farclip": "727",
+   "environmentDetail": "1",
+   "baseMip": "0",
+   "terrainAlphaBitDepth": "8",
+   "groundEffectDensity": "64",
+   "textureFilteringMode": "2",
+   "particleDensity": "0.75",
+   "groundEffectDist": "100",
+   "weatherDensity": "2",
+   "extShadowQuality": "2",
+   "componentTextureLevel": "9",
+   "specular": "1",
+   "ffxDeath": "1",
+   "ffxGlow": "1",
+   "projectedTextures": "1"
+  },
+  "rows": [
+   {
+    "type": "header",
+    "label": "DISTANCE AND DETAIL"
+   },
+   {
+    "type": "slider",
+    "k": "farclip",
+    "label": "View Distance",
+    "hint": "How far the world is drawn. Higher needs a stronger PC.",
+    "min": 177,
+    "max": 1277,
+    "step": 10,
+    "fmt": "yd"
+   },
+   {
+    "type": "slider",
+    "k": "environmentDetail",
+    "label": "Environment Detail",
+    "hint": "Trees, buildings and other objects in the distance.",
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.05,
+    "fmt": "dec"
+   },
+   {
+    "type": "slider",
+    "k": "groundEffectDensity",
+    "label": "Ground Clutter Density",
+    "hint": "Grass, flowers and small plants.",
+    "min": 16,
+    "max": 256,
+    "step": 8,
+    "fmt": "int"
+   },
+   {
+    "type": "slider",
+    "k": "groundEffectDist",
+    "label": "Ground Clutter Radius",
+    "hint": "How far ground clutter is drawn.",
+    "min": 70,
+    "max": 140,
+    "step": 5,
+    "fmt": "yd"
+   },
+   {
+    "type": "slider",
+    "k": "weatherDensity",
+    "label": "Weather Intensity",
+    "hint": "Rain, snow and sandstorms.",
+    "min": 0,
+    "max": 3,
+    "step": 1,
+    "fmt": "int",
+    "labels": [
+     "Off",
+     "Low",
+     "Medium",
+     "High"
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "particleDensity",
+    "label": "Particle Density",
+    "hint": "How many particles spells and effects use.",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "fmt": "pct"
+   },
+   {
+    "type": "slider",
+    "k": "extShadowQuality",
+    "label": "Shadow Quality",
+    "hint": "Low = simple shadows, High = full dynamic shadows.",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "fmt": "lvl"
+   },
+   {
+    "type": "header",
+    "label": "TEXTURES"
+   },
+   {
+    "type": "slider",
+    "k": "baseMip",
+    "label": "Texture Resolution",
+    "hint": "Low saves video memory on older cards.",
+    "min": 0,
+    "max": 1,
+    "step": 1,
+    "fmt": "int",
+    "labels": [
+     "Low",
+     "High"
+    ],
+    "invert": true
+   },
+   {
+    "type": "slider",
+    "k": "terrainAlphaBitDepth",
+    "label": "Terrain Blending",
+    "hint": "Smoother blending between ground textures.",
+    "min": 4,
+    "max": 8,
+    "step": 4,
+    "fmt": "int",
+    "labels": [
+     "Low",
+     "High"
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "textureFilteringMode",
+    "label": "Texture Filtering",
+    "hint": "Sharper textures at an angle.",
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "fmt": "int",
+    "labels": [
+     "Bilinear",
+     "Trilinear",
+     "2x Aniso",
+     "4x Aniso",
+     "8x Aniso",
+     "16x Aniso"
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "componentTextureLevel",
+    "label": "Player Textures",
+    "hint": "Detail of character armor and skin.",
+    "min": 8,
+    "max": 9,
+    "step": 1,
+    "fmt": "int",
+    "labels": [
+     "Low",
+     "High"
+    ]
+   },
+   {
+    "type": "header",
+    "label": "EFFECTS"
+   },
+   {
+    "type": "toggle",
+    "k": "specular",
+    "label": "Specular Lighting",
+    "hint": "Shiny highlights on armor and water."
+   },
+   {
+    "type": "toggle",
+    "k": "ffxDeath",
+    "label": "Death Effect",
+    "hint": "Gray screen when your character dies."
+   },
+   {
+    "type": "toggle",
+    "k": "ffxGlow",
+    "label": "Full-Screen Glow Effect",
+    "hint": "Soft bloom over bright areas."
+   },
+   {
+    "type": "toggle",
+    "k": "projectedTextures",
+    "label": "Projected Textures",
+    "hint": "Spell effects drawn on the ground (Consecration, Blizzard)."
+   }
+  ],
+  "presets": [
+   {
+    "id": "low",
+    "name": "Low",
+    "hint": "Old PCs, laptops",
+    "vals": {
+     "farclip": "177",
+     "environmentDetail": "0.5",
+     "baseMip": "1",
+     "terrainAlphaBitDepth": "4",
+     "groundEffectDensity": "16",
+     "textureFilteringMode": "0",
+     "particleDensity": "0.3",
+     "groundEffectDist": "70",
+     "weatherDensity": "0",
+     "extShadowQuality": "0",
+     "componentTextureLevel": "8",
+     "specular": "0",
+     "ffxDeath": "0",
+     "ffxGlow": "0",
+     "projectedTextures": "0"
+    }
+   },
+   {
+    "id": "fair",
+    "name": "Fair",
+    "hint": "Weak graphics card",
+    "vals": {
+     "farclip": "507",
+     "environmentDetail": "0.75",
+     "baseMip": "0",
+     "terrainAlphaBitDepth": "8",
+     "groundEffectDensity": "32",
+     "textureFilteringMode": "1",
+     "particleDensity": "0.5",
+     "groundEffectDist": "85",
+     "weatherDensity": "1",
+     "extShadowQuality": "1",
+     "componentTextureLevel": "9",
+     "specular": "0",
+     "ffxDeath": "1",
+     "ffxGlow": "1",
+     "projectedTextures": "1"
+    }
+   },
+   {
+    "id": "good",
+    "name": "Good",
+    "hint": "Balanced",
+    "vals": {
+     "farclip": "727",
+     "environmentDetail": "1",
+     "baseMip": "0",
+     "terrainAlphaBitDepth": "8",
+     "groundEffectDensity": "64",
+     "textureFilteringMode": "2",
+     "particleDensity": "0.75",
+     "groundEffectDist": "100",
+     "weatherDensity": "2",
+     "extShadowQuality": "2",
+     "componentTextureLevel": "9",
+     "specular": "1",
+     "ffxDeath": "1",
+     "ffxGlow": "1",
+     "projectedTextures": "1"
+    }
+   },
+   {
+    "id": "high",
+    "name": "High",
+    "hint": "Recommended",
+    "vals": {
+     "farclip": "1057",
+     "environmentDetail": "1.25",
+     "baseMip": "0",
+     "terrainAlphaBitDepth": "8",
+     "groundEffectDensity": "128",
+     "textureFilteringMode": "4",
+     "particleDensity": "1",
+     "groundEffectDist": "120",
+     "weatherDensity": "2",
+     "extShadowQuality": "4",
+     "componentTextureLevel": "9",
+     "specular": "1",
+     "ffxDeath": "1",
+     "ffxGlow": "1",
+     "projectedTextures": "1"
+    }
+   },
+   {
+    "id": "ultra",
+    "name": "Ultra",
+    "hint": "Max view distance",
+    "vals": {
+     "farclip": "1277",
+     "environmentDetail": "1.5",
+     "baseMip": "0",
+     "terrainAlphaBitDepth": "8",
+     "groundEffectDensity": "256",
+     "textureFilteringMode": "5",
+     "particleDensity": "1",
+     "groundEffectDist": "140",
+     "weatherDensity": "3",
+     "extShadowQuality": "5",
+     "componentTextureLevel": "9",
+     "specular": "1",
+     "ffxDeath": "1",
+     "ffxGlow": "1",
+     "projectedTextures": "1"
+    }
+   }
+  ]
+ },
+ "Display": {
+  "title": "Display",
+  "desc": "Same as Video › Resolution in the game.",
+  "defaults": {
+   "gxResolution": "1920x1080",
+   "gxMultisample": "1",
+   "gxRefresh": "60",
+   "gxVSync": "1",
+   "gxTripleBuffer": "0",
+   "gxCursor": "1",
+   "gxFixLag": "0",
+   "gxWindow": "0",
+   "gxMaximize": "0",
+   "windowResizeLock": "0",
+   "DesktopGamma": "1",
+   "Gamma": "1"
+  },
+  "rows": [
+   {
+    "type": "header",
+    "label": "SCREEN"
+   },
+   {
+    "type": "select",
+    "k": "gxResolution",
+    "label": "Resolution",
+    "hint": "Your screen resolution.",
+    "opts": [
+     [
+      "1280x720",
+      "1280x720"
+     ],
+     [
+      "1366x768",
+      "1366x768"
+     ],
+     [
+      "1600x900",
+      "1600x900"
+     ],
+     [
+      "1920x1080",
+      "1920x1080"
+     ],
+     [
+      "2560x1440",
+      "2560x1440"
+     ],
+     [
+      "3440x1440",
+      "3440x1440"
+     ],
+     [
+      "3840x2160",
+      "3840x2160"
+     ]
+    ],
+    "source": "resolutions"
+   },
+   {
+    "type": "select",
+    "k": "gxMultisample",
+    "label": "Multisampling",
+    "hint": "Smoother edges. 8x needs a strong graphics card.",
+    "opts": [
+     [
+      "1",
+      "24-bit color 24-bit depth"
+     ],
+     [
+      "2",
+      "24-bit color 24-bit depth, 2x"
+     ],
+     [
+      "4",
+      "24-bit color 24-bit depth, 4x"
+     ],
+     [
+      "8",
+      "24-bit color 24-bit depth, 8x"
+     ]
+    ],
+    "cvar": "gxMultisample · gxColorBits · gxDepthBits",
+    "also": {
+     "gxColorBits": "24",
+     "gxDepthBits": "24"
+    }
+   },
+   {
+    "type": "select",
+    "k": "gxRefresh",
+    "label": "Refresh",
+    "hint": "Match your monitor or TV.",
+    "opts": [
+     [
+      "23",
+      "23 Hz"
+     ],
+     [
+      "50",
+      "50 Hz"
+     ],
+     [
+      "60",
+      "60 Hz"
+     ],
+     [
+      "75",
+      "75 Hz"
+     ],
+     [
+      "100",
+      "100 Hz"
+     ],
+     [
+      "120",
+      "120 Hz"
+     ],
+     [
+      "144",
+      "144 Hz"
+     ],
+     [
+      "165",
+      "165 Hz"
+     ],
+     [
+      "240",
+      "240 Hz"
+     ]
+    ],
+    "source": "refresh"
+   },
+   {
+    "type": "toggle",
+    "k": "gxVSync",
+    "label": "Vertical Sync",
+    "hint": "Prevents screen tearing."
+   },
+   {
+    "type": "toggle",
+    "k": "gxTripleBuffer",
+    "label": "Triple Buffering",
+    "hint": "Smoother frame rate with Vertical Sync.",
+    "when": [
+     [
+      "gxVSync",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "gxCursor",
+    "label": "Hardware Cursor",
+    "hint": "Mouse cursor stays smooth even at low frame rate."
+   },
+   {
+    "type": "toggle",
+    "k": "gxFixLag",
+    "label": "Reduce Input Lag",
+    "hint": "Faster reaction, can lower the frame rate."
+   },
+   {
+    "type": "header",
+    "label": "WINDOW"
+   },
+   {
+    "type": "toggle",
+    "k": "gxWindow",
+    "label": "Windowed Mode",
+    "hint": "Play in a window instead of fullscreen."
+   },
+   {
+    "type": "toggle",
+    "k": "gxMaximize",
+    "label": "Maximized",
+    "hint": "Window fills the screen, Alt+Tab is instant.",
+    "when": [
+     [
+      "gxWindow",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "windowResizeLock",
+    "label": "Disable Resize",
+    "hint": "The window size can't be changed by dragging.",
+    "when": [
+     [
+      "gxWindow",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "header",
+    "label": "BRIGHTNESS"
+   },
+   {
+    "type": "toggle",
+    "k": "DesktopGamma",
+    "label": "Use desktop gamma",
+    "hint": "Same brightness as Windows."
+   },
+   {
+    "type": "slider",
+    "k": "Gamma",
+    "label": "Gamma",
+    "hint": "Brightness of the game picture.",
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.05,
+    "fmt": "dec",
+    "when": [
+     [
+      "DesktopGamma",
+      "0"
+     ]
+    ]
+   },
+   {
+    "type": "note",
+    "label": "The 3.3.5a client has no option to choose a monitor. The game opens on your main screen."
+   }
+  ]
+ },
+ "Sound": {
+  "title": "Sound",
+  "desc": "Same as the Sound menu in the game, plus voice chat.",
+  "defaults": {
+   "Sound_EnableAllSound": "1",
+   "Sound_EnableSFX": "1",
+   "Sound_EnableErrorSpeech": "1",
+   "Sound_EnableEmoteSounds": "1",
+   "Sound_EnablePetSounds": "1",
+   "Sound_EnableMusic": "1",
+   "Sound_ZoneMusicNoDelay": "0",
+   "Sound_EnableAmbience": "1",
+   "Sound_EnableSoundWhenGameIsInBG": "0",
+   "Sound_EnableReverb": "0",
+   "Sound_EnableSoftwareHRTF": "0",
+   "Sound_EnableDSPEffects": "1",
+   "Sound_OutputQuality": "1",
+   "Sound_OutputDriverName": "System Default",
+   "Sound_NumChannels": "32",
+   "Sound_EnableHardware": "0",
+   "Sound_MasterVolume": "1",
+   "Sound_SFXVolume": "1",
+   "Sound_MusicVolume": "0.4",
+   "Sound_AmbienceVolume": "0.6",
+   "EnableVoiceChat": "1",
+   "Sound_VoiceChatInputDriverName": "System Default",
+   "OutboundChatVolume": "1",
+   "InboundChatVolume": "1",
+   "VoiceChatMode": "0",
+   "PushToTalkButton": "`",
+   "VoiceActivationSensitivity": "0.4",
+   "ChatMusicVolume": "0.3",
+   "ChatSoundVolume": "0.4",
+   "ChatAmbienceVolume": "0.3"
+  },
+  "rows": [
+   {
+    "type": "toggle",
+    "k": "Sound_EnableAllSound",
+    "label": "Enable Sound",
+    "hint": "Turns all game sound on or off."
+   },
+   {
+    "type": "header",
+    "label": "PLAYBACK"
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableSFX",
+    "label": "Sound Effects",
+    "hint": "Spells, combat and footsteps.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableErrorSpeech",
+    "label": "Error Speech",
+    "hint": "Your character says \"Not enough mana\" and similar.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ],
+     [
+      "Sound_EnableSFX",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableEmoteSounds",
+    "label": "Emote Sounds",
+    "hint": "Voices for /laugh, /cheer and other emotes.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ],
+     [
+      "Sound_EnableSFX",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnablePetSounds",
+    "label": "Enable Pet Sounds",
+    "hint": "Sounds of hunter and warlock pets.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ],
+     [
+      "Sound_EnableSFX",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableMusic",
+    "label": "Music",
+    "hint": "Zone and login music.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_ZoneMusicNoDelay",
+    "label": "Loop Music",
+    "hint": "Music plays without pauses.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ],
+     [
+      "Sound_EnableMusic",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableAmbience",
+    "label": "Ambient Sounds",
+    "hint": "Wind, water, birds and crowds.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableSoundWhenGameIsInBG",
+    "label": "Sound in Background",
+    "hint": "Keep sound when you Alt+Tab out of the game.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableReverb",
+    "label": "Enable Reverb",
+    "hint": "Echo in caves and big halls.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableSoftwareHRTF",
+    "label": "Headphone Mode",
+    "hint": "3D sound tuned for headphones.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableDSPEffects",
+    "label": "Death Knight Voices",
+    "hint": "The echoing voice of Death Knight characters.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "Sound_OutputQuality",
+    "label": "Sound Quality",
+    "hint": "Lower it only on very old PCs.",
+    "min": 0,
+    "max": 2,
+    "step": 1,
+    "fmt": "int",
+    "labels": [
+     "Low",
+     "Medium",
+     "High"
+    ],
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "header",
+    "label": "HARDWARE"
+   },
+   {
+    "type": "select",
+    "k": "Sound_OutputDriverName",
+    "label": "Game Sound Output",
+    "hint": "Speakers, headphones or TV.",
+    "opts": [
+     [
+      "System Default",
+      "System Default"
+     ],
+     [
+      "Speakers (Realtek High Definition Audio)",
+      "Speakers (Realtek High Definition Audio)"
+     ],
+     [
+      "TV-monitor (NVIDIA High Definition Audio)",
+      "TV-monitor (NVIDIA High Definition Audio)"
+     ],
+     [
+      "Headphones (USB Audio)",
+      "Headphones (USB Audio)"
+     ]
+    ],
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ],
+    "source": "audioOut",
+    "indexCvar": "Sound_OutputDriverIndex"
+   },
+   {
+    "type": "select",
+    "k": "Sound_NumChannels",
+    "label": "Sound Channels",
+    "hint": "How many sounds can play at once.",
+    "opts": [
+     [
+      "12",
+      "Low (12)"
+     ],
+     [
+      "32",
+      "Medium (32)"
+     ],
+     [
+      "64",
+      "High (64)"
+     ]
+    ],
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "toggle",
+    "k": "Sound_EnableHardware",
+    "label": "Use Hardware",
+    "hint": "Use the sound card for 3D sound, if it supports it.",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "header",
+    "label": "VOLUME"
+   },
+   {
+    "type": "slider",
+    "k": "Sound_MasterVolume",
+    "label": "Master Volume",
+    "hint": "Everything at once.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "Sound_SFXVolume",
+    "label": "Sound",
+    "hint": "Spells, combat and footsteps.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "Sound_MusicVolume",
+    "label": "Music",
+    "hint": "Zone and login music.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "Sound_AmbienceVolume",
+    "label": "Ambience",
+    "hint": "Wind, water, birds and crowds.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "Sound_EnableAllSound",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "header",
+    "label": "VOICE CHAT · IN-GAME VOICE MENU"
+   },
+   {
+    "type": "toggle",
+    "k": "EnableVoiceChat",
+    "label": "Enable Voice Chat",
+    "hint": "Talk with your party and raid."
+   },
+   {
+    "type": "select",
+    "k": "Sound_VoiceChatInputDriverName",
+    "label": "Microphone",
+    "hint": "Which microphone the game uses.",
+    "opts": [
+     [
+      "System Default",
+      "System Default"
+     ],
+     [
+      "Microphone (Realtek High Definition Audio)",
+      "Microphone (Realtek High Definition Audio)"
+     ],
+     [
+      "Headset Microphone (USB Audio)",
+      "Headset Microphone (USB Audio)"
+     ]
+    ],
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ],
+    "source": "audioIn",
+    "indexCvar": "Sound_VoiceChatInputDriverIndex"
+   },
+   {
+    "type": "slider",
+    "k": "OutboundChatVolume",
+    "label": "Microphone Volume",
+    "hint": "How loud others hear you.",
+    "min": 0.25,
+    "max": 2.5,
+    "step": 0.05,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "InboundChatVolume",
+    "label": "Voice Volume",
+    "hint": "How loud you hear others.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "select",
+    "k": "VoiceChatMode",
+    "label": "Talk Mode",
+    "hint": "Hold a key, or talk freely.",
+    "opts": [
+     [
+      "0",
+      "Push to Talk"
+     ],
+     [
+      "1",
+      "Voice Activated"
+     ]
+    ],
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "key",
+    "k": "PushToTalkButton",
+    "label": "Push-to-Talk Key",
+    "hint": "Click, then press the key you want.",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ],
+     [
+      "VoiceChatMode",
+      "0"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "VoiceActivationSensitivity",
+    "label": "Activation Sensitivity",
+    "hint": "How loud you must speak before you are heard.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ],
+     [
+      "VoiceChatMode",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "ChatMusicVolume",
+    "label": "Music While Talking",
+    "hint": "Music volume during voice chat.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "ChatSoundVolume",
+    "label": "Sound While Talking",
+    "hint": "Effects volume during voice chat.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "ChatAmbienceVolume",
+    "label": "Ambience While Talking",
+    "hint": "Ambience volume during voice chat.",
+    "min": 0,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "pct",
+    "when": [
+     [
+      "EnableVoiceChat",
+      "1"
+     ]
+    ]
+   }
+  ]
+ },
+ "Interface": {
+  "title": "Interface",
+  "desc": "UI scale, mouse, addons, cinematics and screenshots.",
+  "defaults": {
+   "useUiScale": "0",
+   "uiScale": "1",
+   "mouseSpeed": "1",
+   "checkAddonVersion": "1",
+   "movie": "1",
+   "movieSubtitle": "0",
+   "screenshotFormat": "jpeg",
+   "screenshotQuality": "3"
+  },
+  "rows": [
+   {
+    "type": "header",
+    "label": "USER INTERFACE"
+   },
+   {
+    "type": "toggle",
+    "k": "useUiScale",
+    "label": "Custom UI scale",
+    "hint": "Off = the game picks the size for your resolution."
+   },
+   {
+    "type": "slider",
+    "k": "uiScale",
+    "label": "UI scale",
+    "hint": "Size of action bars, chat and windows.",
+    "min": 0.64,
+    "max": 1,
+    "step": 0.01,
+    "fmt": "x",
+    "when": [
+     [
+      "useUiScale",
+      "1"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "mouseSpeed",
+    "label": "Mouse speed",
+    "hint": "Camera turn speed with the mouse.",
+    "min": 0.5,
+    "max": 1.5,
+    "step": 0.05,
+    "fmt": "dec"
+   },
+   {
+    "type": "header",
+    "label": "ADDONS"
+   },
+   {
+    "type": "toggle",
+    "k": "checkAddonVersion",
+    "label": "Load out of date AddOns",
+    "hint": "Most 3.3.5a addons are marked out of date but still work.",
+    "on": "0",
+    "off": "1"
+   },
+   {
+    "type": "link",
+    "label": "Manage AddOns",
+    "hint": "Frostworn Radio, Wanted, Bug Report and your own addons.",
+    "text": "Open AddOns",
+    "page": "Addons"
+   },
+   {
+    "type": "header",
+    "label": "CINEMATICS"
+   },
+   {
+    "type": "toggle",
+    "k": "movie",
+    "label": "Play intro movie",
+    "hint": "The Wrath of the Lich King intro at game start."
+   },
+   {
+    "type": "toggle",
+    "k": "movieSubtitle",
+    "label": "Cinematic subtitles",
+    "hint": "Subtitles in in-game cinematics."
+   },
+   {
+    "type": "header",
+    "label": "SCREENSHOTS"
+   },
+   {
+    "type": "select",
+    "k": "screenshotFormat",
+    "label": "Screenshot format",
+    "hint": "Saved to the Screenshots folder (Print Screen key).",
+    "opts": [
+     [
+      "jpeg",
+      "JPEG (small files)"
+     ],
+     [
+      "tga",
+      "TGA (full quality)"
+     ]
+    ]
+   },
+   {
+    "type": "slider",
+    "k": "screenshotQuality",
+    "label": "JPEG quality",
+    "hint": "10 = best quality, bigger files.",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "fmt": "lvl",
+    "when": [
+     [
+      "screenshotFormat",
+      "jpeg"
+     ]
+    ]
+   },
+   {
+    "type": "note",
+    "label": "Show FPS is not saved by the 3.3.5a client. Press Ctrl+R in the game to show or hide the frame rate."
+   }
+  ]
+ }
+}

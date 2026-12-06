@@ -16,13 +16,13 @@ namespace Oracle_Lite
     /// <summary>
     /// Launcher 2.0 phase 3: Settings screen - side menu and the Game folder page
     /// (both clients: status, folder, Change / Open folder / Check files, free space).
-    /// Graphics / Display / Sound / Interface come in phase 4, Maintenance in phase 6.
+    /// Graphics / Display / Sound / Interface: Launcher.GameSettings.cs (phase 4); Maintenance comes in phase 6.
     /// </summary>
     public partial class Launcher
     {
         private readonly DispatcherTimer folderToastTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(5) };
         private bool checkToastPending;    // "Check files" pressed: say the result when the check ends
-        private string settingsSub = "Folder";
+        private string settingsSub = "Graphics";
 
         /// <summary>Opens Settings on one of its pages (Folder, Graphics, Display, Sound, Interface, Maintenance).</summary>
         public void ShowSettings(string sub)
@@ -51,12 +51,16 @@ namespace Oracle_Lite
 
             settingsSub = sub;
             bool folder = sub == "Folder";
+            bool game = IsGameSub(sub);
             SetFolder.Visibility = folder ? Visibility.Visible : Visibility.Collapsed;
-            SetLater.Visibility = folder ? Visibility.Collapsed : Visibility.Visible;
+            SetGame.Visibility = game ? Visibility.Visible : Visibility.Collapsed;
+            SetLater.Visibility = folder || game ? Visibility.Collapsed : Visibility.Visible;
             SetLaterTitle.Text = (string)tab.Content;
-            Animations.FadeIn(folder ? (FrameworkElement)SetFolder : SetLater, 200);
+            Animations.FadeIn(folder ? (FrameworkElement)SetFolder : game ? (FrameworkElement)SetGame : SetLater, 200);
             if (folder)
                 RefreshFolderPage();
+            if (game)
+                OpenGameSettings(sub);
         }
 
         private void RestoreSettingsTab()
