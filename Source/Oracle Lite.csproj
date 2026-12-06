@@ -139,6 +139,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Controls\ClientRow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Styles\ProgressBars.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -147,6 +151,13 @@
   <ItemGroup>
     <Compile Include="Library\Animations.cs" />
     <Compile Include="Library\Snowfall.cs" />
+    <Compile Include="Library\ClientPaths.cs" />
+    <Compile Include="Launcher.Home.cs">
+      <DependentUpon>Launcher.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Controls\ClientRow.xaml.cs">
+      <DependentUpon>ClientRow.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Library\Api_Caller.cs" />
     <Compile Include="Library\Bug_Shots.cs" />
     <Compile Include="Library\ChunkedDownloader.cs" />

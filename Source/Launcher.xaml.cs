@@ -101,6 +101,9 @@ namespace Oracle_Lite
         {
             ForceActivate();
 
+            // Launcher 2.0 phase 2: both client folders, realm choice, news cards, client rows
+            InitHome();
+
             // Launcher 2.0: light snow - two layers behind the panels, one in front
             Snowfall.AddLayer(SnowBack, "snow_far.png", 0.40, 70, 9);
             Snowfall.AddLayer(SnowBack, "snow_mid.png", 0.45, 40, 7);
@@ -118,33 +121,12 @@ namespace Oracle_Lite
             serverStatusTimer.Start();
             _ = RefreshServerStatus();
 
-            // Automatic HD install check: if a previously remembered HD folder
-            // was moved or deleted, forget it now rather than silently acting
-            // as if the HD client were still installed the next time the HD
-            // button (or CheckForUpdates) looks at this setting.
-            string savedHDPath = Properties.Settings.Default.HDGamePath;
-            if (!string.IsNullOrWhiteSpace(savedHDPath) && !File.Exists(Path.Combine(savedHDPath, "Wow.exe")))
-            {
-                Properties.Settings.Default.HDGamePath = "";
-                Properties.Settings.Default.Save();
-            }
-
-            if (string.IsNullOrEmpty(Properties.Settings.Default.GamePath) || string.IsNullOrWhiteSpace(Properties.Settings.Default.GamePath))
-            {
-                GameFinderDialog.Show();
-
-                // ButtonSettings starts disabled above and is normally only
-                // re-enabled by CheckForUpdates() completing - which never
-                // happens on a first run with no GamePath yet. Without this,
-                // clicking Cancel on the dialog left the gear icon (the only
-                // way to reopen it) permanently dead for the rest of the
-                // session, with no way back in short of restarting the app.
-                ButtonSettings.IsEnabled = true;
-            }
-            else
-            {
+            // Launcher 2.0: ClientPaths.Migrate() (in InitHome) already forgot moved / deleted
+            // client folders. With no game yet the Home rows offer Download / Choose folder, so
+            // the old folder dialog is no longer opened on start.
+            ButtonSettings.IsEnabled = true;
+            if (ClientPaths.Valid(Properties.Settings.Default.GamePath))
                 CheckForUpdates();
-            }
         }
 
         private void ServerStatusTimer_Tick(object sender, EventArgs e)
@@ -187,6 +169,7 @@ namespace Oracle_Lite
                 StatusPulseDot.Fill = offlineBrush;
                 IccStatusDot.Fill = offlineBrush;
                 PrgStatusDot.Fill = offlineBrush;
+                UpdateRealmCards(null, null, false);
                 return;
             }
 
@@ -201,8 +184,9 @@ namespace Oracle_Lite
             TotalOnlineHolder.Text = $"{response.Total:N0} real players";
             StatusRefreshedHolder.Text = "refreshed just now";
             StatusPulseDot.Fill = onlineBrush;
-            IccStatusDot.Fill = onlineBrush;
-            PrgStatusDot.Fill = onlineBrush;
+            IccStatusDot.Fill = icc != null ? onlineBrush : offlineBrush;
+            PrgStatusDot.Fill = prg != null ? onlineBrush : offlineBrush;
+            UpdateRealmCards(icc, prg, true);
         }
 
         public void RefreshWantedForTag(string slideTag)
@@ -336,16 +320,30 @@ namespace Oracle_Lite
 
         public async void CheckForUpdates()
         {
+            if (checkingUpdates || isUpdating || stdDownloadActive || hdDownloadActive)
+                return;
+            checkingUpdates = true;
+            bool updatesFound = false;
+
             PlayButton.IsEnabled = false;
             ButtonSettings.IsEnabled = false;
             ButtonCheckUpdates.IsEnabled = false;
             CheckBoxHD.IsEnabled = false;
             ButtonHDClient.IsEnabled = false;
 
-            // Check for launcher self-update first
-            await CheckForLauncherUpdate();
+            try
+            {
+                // Check for launcher self-update first
+                await CheckForLauncherUpdate();
 
-            if (await gameUpdater.UpdateList())
+                updatesFound = await gameUpdater.UpdateList();
+            }
+            finally
+            {
+                checkingUpdates = false;
+            }
+
+            if (updatesFound)
             {
                 PlayButton.Visibility = Visibility.Collapsed;
                 UpdateButton.Visibility = Visibility.Visible;
@@ -369,6 +367,9 @@ namespace Oracle_Lite
             ButtonCheckUpdates.IsEnabled = true;
             CheckBoxHD.IsEnabled = true;
             ButtonHDClient.IsEnabled = true;
+
+            // Launcher 2.0: Repair / PLAY pressed on a client row continue from here
+            AfterUpdateCheck(updatesFound);
         }
 
         // ---------------- Launcher 2.0: screens ----------------
@@ -535,62 +536,10 @@ namespace Oracle_Lite
 
         private async void PlayButton_Click(object sender, RoutedEventArgs e)
         {
-            string gamepath = Properties.Settings.Default.GamePath;
-            string WowExePath = gamepath + "\\Wow.exe";
-
-            if (File.Exists(WowExePath))
-            {
-                PlayButton.Content = "LAUNCHING...";
-                PlayButton.IsEnabled = false;
-
-                try
-                {
-                    // clear cache
-                    if (Directory.Exists($"{gamepath}\\Cache") && Properties.Settings.Default.ClearCache)
-                    { 
-                       try
-                       {
-                        var dir = new DirectoryInfo($"{gamepath}\\Cache");
-                        dir.Delete(true);
-                       }
-                       catch { }
-                    }
-
-                    // Launcher 1.1: keep the Classless (enGB) data set in step with enUS
-                    string localeProblem = Locale_Set.Ensure(gamepath);
-                    if (localeProblem != null)
-                        Custom_MessageBox.Show(localeProblem, "Classless realm", MessageBoxButton.OK, MessageBoxImage.Warning);
-
-                    await Task.Delay(2000);
-                    WindowState = WindowState.Minimized;
-                    // Started from its own folder: the realm switch helper (Frostworn-restart-*.bat)
-                    // and the game's relative paths are found from there.
-                    Process.Start(new ProcessStartInfo(WowExePath)
-                    {
-                        WorkingDirectory = gamepath,
-                        UseShellExecute = true,
-                    });
-
-                    PlayButton.Content = "PLAY";
-                    PlayButton.IsEnabled = true;
-                }
-                catch (Exception ex)
-                {
-                    string message = $"[File '{Extensions.GetCurrentCallerFileName()}' - Method 'PlayButton_Click']\r\nException error: {ex.Message}";
-                    Custom_MessageBox.Show(message);
-                    PlayButton.Content = "PLAY";
-                    PlayButton.IsEnabled = true;
-                }
-            }
+            if (File.Exists(Path.Combine(Properties.Settings.Default.GamePath ?? "", "Wow.exe")))
+                await StartGame();
             else
-            {
                 GameFinderDialog.Show();
-                Dispatcher.Invoke(() =>
-                {
-                    PlayButton.IsEnabled = true;
-                    PlayButton.Content = "PLAY";
-                });
-            }
         }
 
         private void UpdateButton_Click(object sender, RoutedEventArgs e)
@@ -676,6 +625,10 @@ namespace Oracle_Lite
             ButtonSettings.IsEnabled = true;
             ButtonCheckUpdates.IsEnabled = true;
             CheckBoxHD.IsEnabled = true;
+
+            gameUpdater.ProgressChangedEvent -= OnGameUpdateProgressChanged;
+            gameUpdater.CompletedEvent -= OnGameUpdateCompleted;
+            AfterUpdateCompleted();
         }
 
         private void OnGameUpdateStopped(object sender, AsyncCompletedEventArgs e)
@@ -691,6 +644,10 @@ namespace Oracle_Lite
             ButtonCheckUpdates.IsEnabled = true;
             CheckBoxHD.IsEnabled = true;
             StatusHolder.Text = "UPDATES AVAILABLE!";
+
+            gameUpdater.StoppedEvent -= OnGameUpdateStopped;
+            pendingPlayPath = null;
+            pendingRepair = false;
         }
 
         private void ButtonSettings_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
@@ -1010,9 +967,9 @@ namespace Oracle_Lite
         /// flow if the player says they don't have it, or Browse didn't find
         /// Wow.exe in the folder they picked.
         /// </summary>
-        public void StartHDClientDownload()
+        public void StartHDClientDownload(bool askExisting = true)
         {
-            MessageBoxResult haveIt = Custom_MessageBox.Show(
+            MessageBoxResult haveIt = !askExisting ? MessageBoxResult.No : Custom_MessageBox.Show(
                 "The Frostworn HD Client isn't set up in this launcher yet.\n\nYES - I already have it downloaded somewhere, let me point you to the folder.\nNO - Download it now (~40 GB).",
                 "HD Client Setup",
                 MessageBoxButton.YesNoCancel,

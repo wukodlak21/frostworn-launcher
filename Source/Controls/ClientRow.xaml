@@ -1,0 +1,97 @@
+<UserControl x:Class="Oracle_Lite.Controls.ClientRow"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="White" FontFamily="{StaticResource FwSerif}">
+    <!-- Launcher 2.0: one game client (Standard or HD) in the bottom bar of Home. -->
+    <UserControl.Resources>
+        <Style x:Key="RowButton" TargetType="{x:Type Button}">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{StaticResource Fw.TextSoft}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource Fw.Line}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="14,0">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#1AFFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="{StaticResource Fw.TextFaint}"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+        <Style x:Key="PlayStyle" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="150"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FF17151B"/>
+            <Setter Property="Background" Value="{StaticResource Fw.Gold}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource Fw.GoldHover}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Background" Value="#FF26232D"/>
+                                <Setter Property="Foreground" Value="{StaticResource Fw.TextFaint}"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="#CC17151B" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="1" CornerRadius="8" Padding="16,10">
+        <Grid>
+            <Rectangle RadiusX="8" RadiusY="8" Margin="-16,-10" Fill="{StaticResource Fw.FrostTile}" OpacityMask="{StaticResource Fw.FrostMask}" IsHitTestVisible="False"/>
+            <DockPanel LastChildFill="True">
+                <StackPanel DockPanel.Dock="Left" Width="190" VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText" Text="Client" FontSize="17" FontWeight="Bold"/>
+                    <TextBlock x:Name="SubText" Text="" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="14,0,0,0">
+                    <Button x:Name="ChooseButton" Style="{StaticResource RowButton}" Content="Already installed? Choose folder" FontSize="13" Margin="0,0,10,0" Visibility="Collapsed" Click="Choose_Click"/>
+                    <Button x:Name="DownloadButton" Style="{StaticResource RowButton}" Content="Download" MinWidth="120" FontWeight="Bold" Margin="0,0,10,0" Click="Download_Click"/>
+                    <Button x:Name="RepairButton" Style="{StaticResource RowButton}" Content="Repair" MinWidth="96" Margin="0,0,10,0" Click="Repair_Click" ToolTip="Check every game file and download what is missing or damaged"/>
+                    <Button x:Name="PlayButton" Style="{StaticResource PlayStyle}" Content="PLAY" Click="Play_Click"/>
+                </StackPanel>
+                <StackPanel VerticalAlignment="Center">
+                    <Grid>
+                        <TextBlock x:Name="StatusText" Text="" FontSize="13" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="DetailText" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" MaxWidth="330"/>
+                    </Grid>
+                    <Grid Height="6" Margin="0,6,0,0">
+                        <Border Background="{StaticResource Fw.Track}" CornerRadius="3"/>
+                        <Border x:Name="BarFill" CornerRadius="3" Background="#FF21A642" RenderTransformOrigin="0,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform x:Name="BarScale" ScaleX="0"/>
+                            </Border.RenderTransform>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </DockPanel>
+        </Grid>
+    </Border>
+</UserControl>
