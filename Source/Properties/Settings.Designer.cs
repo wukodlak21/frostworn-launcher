@@ -116,6 +116,18 @@ namespace Oracle_Lite.Properties {
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string CacheClearedAt {
+            get {
+                return ((string)(this["CacheClearedAt"]));
+            }
+            set {
+                this["CacheClearedAt"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
         public string AddonChoices {
             get {
                 return ((string)(this["AddonChoices"]));

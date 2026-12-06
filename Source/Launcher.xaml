@@ -509,11 +509,105 @@
                                 </Border>
                             </Grid>
 
-                            <!--parts of Settings that come in later phases (6: Maintenance)-->
-                            <StackPanel x:Name="SetLater" Margin="40,24,40,24" Visibility="Collapsed">
-                                <TextBlock x:Name="SetLaterTitle" Text="Graphics" FontSize="28" FontWeight="Bold"/>
-                                <TextBlock Text="This part of the settings is coming in the next launcher update." FontSize="14" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,6,0,0"/>
-                            </StackPanel>
+                            <!--Launcher 2.0 phase 6: Maintenance (approved mockup: SettingsMaintenance)-->
+                            <ScrollViewer x:Name="SetMaint" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+                                <ScrollViewer.Resources>
+                                    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                                </ScrollViewer.Resources>
+                                <StackPanel Margin="40,24,40,24">
+                                    <TextBlock Text="Maintenance" FontSize="28" FontWeight="Bold"/>
+                                    <TextBlock Text="Fix a client that won't start or behaves strangely." FontSize="14" Foreground="{StaticResource Fw.TextDim}" Margin="0,4,0,0"/>
+
+                                    <!--check and repair-->
+                                    <ContentControl Style="{StaticResource FwPanel}" Padding="20,16" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <Button x:Name="MaintRepair" DockPanel.Dock="Right" Content="Check both clients" Style="{StaticResource FwGoldButton}" Height="40" Padding="18,0" FontSize="14" VerticalAlignment="Center" Click="MaintRepair_Click"/>
+                                                <StackPanel Margin="0,0,20,0">
+                                                    <TextBlock Text="Check and repair" FontSize="17" FontWeight="Bold"/>
+                                                    <TextBlock Text="Compares every game file with the server and downloads only broken or missing ones." FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <Grid Margin="0,14,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="140"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="300"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="28"/>
+                                                    <RowDefinition Height="28"/>
+                                                </Grid.RowDefinitions>
+                                                <TextBlock Text="Standard client" FontSize="14" VerticalAlignment="Center"/>
+                                                <Border Grid.Column="1" Height="8" CornerRadius="4" Background="{StaticResource Fw.Track}" VerticalAlignment="Center">
+                                                    <Border x:Name="MaintStdBar" CornerRadius="4" HorizontalAlignment="Left" Width="0" Background="{StaticResource Fw.Green}"/>
+                                                </Border>
+                                                <TextBlock x:Name="MaintStdStatus" Grid.Column="2" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Row="1" Text="HD client" FontSize="14" VerticalAlignment="Center"/>
+                                                <Border Grid.Row="1" Grid.Column="1" Height="8" CornerRadius="4" Background="{StaticResource Fw.Track}" VerticalAlignment="Center">
+                                                    <Border x:Name="MaintHdBar" CornerRadius="4" HorizontalAlignment="Left" Width="0" Background="{StaticResource Fw.Green}"/>
+                                                </Border>
+                                                <TextBlock x:Name="MaintHdStatus" Grid.Row="1" Grid.Column="2" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" VerticalAlignment="Center" Margin="14,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                    <!--reset game settings-->
+                                    <ContentControl Style="{StaticResource FwPanel}" Padding="20,16" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Border Background="#BD17151B" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,0,10,0">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <RadioButton x:Name="MaintClientSd" Content="Standard" GroupName="MaintClient" Style="{StaticResource FwSegmentTab}" Height="34" Margin="0,0,2,0" Checked="MaintClient_Checked"/>
+                                                            <RadioButton x:Name="MaintClientHd" Content="HD" GroupName="MaintClient" Style="{StaticResource FwSegmentTab}" Height="34" Checked="MaintClient_Checked"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <Button x:Name="MaintResetSettings" Content="Reset settings" Style="{StaticResource FwOutlineButton}" Margin="0" Click="MaintAsk_Click" Tag="settings"/>
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,20,0">
+                                                    <TextBlock Text="Reset game settings" FontSize="17" FontWeight="Bold"/>
+                                                    <TextBlock Text="Graphics, display and sound go back to defaults. Addons, macros and keybinds stay." FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <Border x:Name="MaintAskSettings" Visibility="Collapsed" Margin="0,12,0,0" Padding="12,10" CornerRadius="6" Background="#1AE0483E" BorderBrush="#66E0483E" BorderThickness="1">
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Content="Cancel" Style="{StaticResource FwOutlineButton}" Height="36" Click="MaintCancel_Click"/>
+                                                        <Button Content="Reset" Style="{StaticResource FwGoldButton}" Height="36" Padding="18,0" FontSize="14" Click="MaintResetSettings_Click"/>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="MaintAskSettingsText" Text="" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                                </DockPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                    <!--reset interface-->
+                                    <ContentControl Style="{StaticResource FwPanel}" Padding="20,16" Margin="0,12,0,0">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <Button x:Name="MaintResetUi" DockPanel.Dock="Right" Content="Reset interface" Style="{StaticResource FwOutlineButton}" Margin="0" VerticalAlignment="Center" Click="MaintAsk_Click" Tag="ui"/>
+                                                <StackPanel Margin="0,0,20,0">
+                                                    <TextBlock Text="Reset interface" FontSize="17" FontWeight="Bold"/>
+                                                    <TextBlock x:Name="MaintUiDesc" Text="For a broken UI: your addons and UI layout move to a backup folder, Frostworn addons are installed fresh." FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                                </StackPanel>
+                                            </DockPanel>
+                                            <Border x:Name="MaintAskUi" Visibility="Collapsed" Margin="0,12,0,0" Padding="12,10" CornerRadius="6" Background="#1AE0483E" BorderBrush="#66E0483E" BorderThickness="1">
+                                                <DockPanel>
+                                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                                        <Button Content="Cancel" Style="{StaticResource FwOutlineButton}" Height="36" Click="MaintCancel_Click"/>
+                                                        <Button Content="Reset" Style="{StaticResource FwGoldButton}" Height="36" Padding="18,0" FontSize="14" Click="MaintResetUi_Click"/>
+                                                    </StackPanel>
+                                                    <TextBlock x:Name="MaintAskUiText" Text="" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,16,0"/>
+                                                </DockPanel>
+                                            </Border>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                    <TextBlock x:Name="MaintToast" Text="" FontSize="13" Foreground="{StaticResource Fw.Green}" TextWrapping="Wrap" Margin="0,12,0,0" Visibility="Collapsed"/>
+                                    <TextBlock x:Name="MaintCacheNote" Text="" FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
                         </Grid>
                     </Grid>
                     <Grid x:Name="PageAbout" Visibility="Collapsed">
