@@ -11,184 +11,358 @@
         mc:Ignorable="d" AllowsTransparency="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         ResizeMode="CanMinimize" RenderOptions.BitmapScalingMode="HighQuality"
-        Title="Frostworn" Height="720" Width="1320" Background="{x:Null}"
+        Title="Frostworn" Height="840" Width="1300" Background="{x:Null}"
         Icon="/FrostwornLauncher;component/Oracle Lite Logo.ico"
-        Foreground="White" FontFamily="Philosopher" FontSize="15" Loaded="Window_Loaded" MouseLeftButtonDown="Window_MouseLeftButtonDown">
+        Foreground="White" FontFamily="{StaticResource FwSerif}" FontSize="15" Loaded="Window_Loaded" MouseLeftButtonDown="Window_MouseLeftButtonDown">
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="50" ResizeBorderThickness="1" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+        <WindowChrome CaptionHeight="56" ResizeBorderThickness="0" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
-    <Border Background="#FF0E0D10" CornerRadius="5" BorderThickness="1" BorderBrush="#FF292531" Width="1300" Height="700" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <!-- Launcher 2.0 (approved mockup 05.12.2026): 1280x820 window, one blurred Northrend
+         background per screen, light snow, translucent frosted panels. -->
+    <Border Background="{StaticResource Fw.Window}" CornerRadius="6" BorderThickness="1" BorderBrush="{StaticResource Fw.Line}" Width="1280" Height="820" HorizontalAlignment="Center" VerticalAlignment="Center">
         <Border.Effect>
-            <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.8" Direction="315" Color="Black"/>
+            <DropShadowEffect ShadowDepth="0" BlurRadius="10" Opacity="0.8" Color="Black"/>
         </Border.Effect>
-        <Grid x:Name="MainGrid">
-            <Grid Background="#FF0E0D10" VerticalAlignment="Top" Height="35"/>
-            <Grid WindowChrome.IsHitTestVisibleInChrome="True" VerticalAlignment="Top" Height="35">
-                <TextBlock HorizontalAlignment="Left" Margin="20,0,0,0" Foreground="#FF868687" VerticalAlignment="Center"><Run Text="Frostworn" FontWeight="Bold"/></TextBlock>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBlock Margin="0,0,20,0" VerticalAlignment="Center" Foreground="#FF868687" FontSize="11"><Run Text="version"/><Run Text=" "/><Run x:Name="VersionHolder" Text="0.x"/></TextBlock>
-                    <StackPanel Orientation="Horizontal">
-                        <Button x:Name="ButtonMinimize" Style="{DynamicResource ButtonStyle1}" Content="⎯" Width="40" Height="35" Click="ButtonMinimize_Click"/>
-                        <Button x:Name="ButtonExit" Style="{DynamicResource ButtonStyle2}" Content="X" Width="40" Height="35" Margin="3,0,0,0" Click="ButtonExit_Click"/>
-                    </StackPanel>
-                </StackPanel>
-            </Grid>
-            <Grid x:Name="ArtworkBackgroundGrid" Margin="1,35,1,80">
-                <Grid.Background>
-                    <ImageBrush x:Name="ArtworkBackgroundHolder" ImageSource="/FrostwornLauncher;component/Resources/artworks/artwork3.png"/>
-                </Grid.Background>
-            </Grid>
-            <Grid Margin="1,35,1,80">
-                <!--left control-->
-                <Buttons:SliderControl x:Name="SlideButtonLeft" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="40,0,0,0" Content="❮" Click="SlideButtonLeft_Click" />
-                <!--right control-->
-                <Buttons:SliderControl x:Name="SlideButtonRight" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,40,0" Content="❯" Click="SlideButtonRight_Click" />
-                <!--slide title-->
-                <StackPanel x:Name="spSlideDetails" Orientation="Vertical" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="150,0,0,0" >
-                    <TextBlock x:Name="SlideTagHolder" Text="⯌ UPDATES" FontFamily="Consolas" FontWeight="Bold" FontSize="12" Foreground="#FF21A843" HorizontalAlignment="Left"/>
-                    <TextBlock x:Name="SlideTitleHolder" FontFamily="/FrostwornLauncher;component/Resources/Fonts/#Philosopher" FontSize="44" Text="Slide Title - 26 January 2024" TextWrapping="Wrap" FontWeight="Bold" Width="560" Margin="0,20,0,0" TextTrimming="CharacterEllipsis" MaxHeight="180"/>
-                    <TextBlock x:Name="SlideMetaHolder" Text="" FontFamily="Consolas" FontSize="12" Foreground="#FF868687" TextWrapping="Wrap" Width="560" Margin="0,14,0,0" Visibility="Collapsed"/>
-                    <Button x:Name="ButtonLearnMore" Content="LEARN MORE" Margin="0,20,0,0" HorizontalAlignment="Left" Style="{DynamicResource SliderLearnMoreButton}" Click="ButtonLearnMore_Click"/>
-                </StackPanel>
-                <!-- dots-->
-                <StackPanel x:Name="spSliderDots" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,25">
-                    <Buttons:SliderDot />
-                    <Buttons:SliderDot IsEnabled="False"/>
-                    <Buttons:SliderDot />
-                </StackPanel>
-                <!--server status + most wanted panels-->
-                <StackPanel x:Name="StatusSidebar" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,95,25,0" Width="300">
-                    <Border x:Name="ServerStatusPanel" Margin="0,0,0,14"
-                            Background="#DE17151B" BorderBrush="#FF292531" BorderThickness="1" CornerRadius="6" Padding="16,14">
-                        <StackPanel>
-                            <Grid Margin="0,0,0,12">
-                                <TextBlock Text="SERVER STATUS" FontFamily="Consolas" FontSize="11" Foreground="#FF868687" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                                <Ellipse x:Name="StatusPulseDot" Width="8" Height="8" Fill="#FF868687" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                            </Grid>
-                            <Grid Margin="0,0,0,8">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                    <Ellipse x:Name="IccStatusDot" Width="6" Height="6" Fill="#FF868687" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="Legacy X5" VerticalAlignment="Center" FontSize="13"/>
-                                </StackPanel>
-                                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" FontFamily="Consolas">
-                                    <Run x:Name="IccOnlineHolder" Text="—" FontWeight="Bold" Foreground="#FF21A843"/><Run Text=" online"/><Run x:Name="IccBotsHolder" Text="" FontSize="11" Foreground="#FF55525C"/>
-                                </TextBlock>
-                            </Grid>
-                            <Grid Margin="0,0,0,10">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                    <Ellipse x:Name="PrgStatusDot" Width="6" Height="6" Fill="#FF868687" Margin="0,0,6,0" VerticalAlignment="Center"/>
-                                    <TextBlock Text="Chimera X5" VerticalAlignment="Center" FontSize="13"/>
-                                </StackPanel>
-                                <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" FontFamily="Consolas">
-                                    <Run x:Name="PrgOnlineHolder" Text="—" FontWeight="Bold" Foreground="#FF21A843"/><Run Text=" online"/><Run x:Name="PrgBotsHolder" Text="" FontSize="11" Foreground="#FF55525C"/>
-                                </TextBlock>
-                            </Grid>
-                            <Border BorderBrush="#FF221F28" BorderThickness="0,1,0,0" Padding="0,8,0,0">
-                                <Grid>
-                                    <TextBlock x:Name="TotalOnlineHolder" Text="— real players" FontFamily="Consolas" FontSize="10" Foreground="#FF55525C" HorizontalAlignment="Left"/>
-                                    <TextBlock x:Name="StatusRefreshedHolder" Text="connecting…" FontFamily="Consolas" FontSize="10" Foreground="#FF55525C" HorizontalAlignment="Right"/>
-                                </Grid>
+        <Grid x:Name="MainGrid" ClipToBounds="True" TextElement.Foreground="White">
+            <Grid.Clip>
+                <RectangleGeometry Rect="0,0,1278,818" RadiusX="6" RadiusY="6"/>
+            </Grid.Clip>
+
+            <!--BACKGROUND (already blurred + darkened, see Resources/frostworn)-->
+            <Image x:Name="PageBackground" Source="/FrostwornLauncher;component/Resources/frostworn/bg_icecrown.jpg" Stretch="UniformToFill" IsHitTestVisible="False"/>
+            <Rectangle x:Name="PageTint" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#590B0A0D" Offset="0"/>
+                        <GradientStop Color="#8C0E0D10" Offset="0.45"/>
+                        <GradientStop Color="#D90B0A0D" Offset="1"/>
+                    </LinearGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <Rectangle x:Name="PageGlow" IsHitTestVisible="False">
+                <Rectangle.Fill>
+                    <RadialGradientBrush Center="0.8,0.1" GradientOrigin="0.8,0.1" RadiusX="0.55" RadiusY="0.55">
+                        <GradientStop x:Name="PageGlowColor" Color="#385AA0E6" Offset="0"/>
+                        <GradientStop Color="#005AA0E6" Offset="1"/>
+                    </RadialGradientBrush>
+                </Rectangle.Fill>
+            </Rectangle>
+            <!--snow behind the content (far + mid layers are added in code)-->
+            <Grid x:Name="SnowBack" IsHitTestVisible="False"/>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="56"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!--HEADER: logo, main menu, links, window buttons (also the drag area)-->
+                <Border Grid.Row="0" Background="{StaticResource Fw.Bar}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,0,0,1">
+                    <DockPanel Margin="20,0,12,0" LastChildFill="False">
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border Width="48" Height="48" CornerRadius="6">
+                                <Border.Background>
+                                    <ImageBrush ImageSource="/FrostwornLauncher;component/Resources/frostworn/logo.png" Stretch="UniformToFill"/>
+                                </Border.Background>
                             </Border>
+                            <TextBlock Text="FROSTWORN" FontSize="22" FontWeight="Bold" Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock.Effect><DropShadowEffect ShadowDepth="0" BlurRadius="6" Opacity="0.5"/></TextBlock.Effect>
+                            </TextBlock>
                         </StackPanel>
-                    </Border>
-                    <!--most wanted panel-->
-                    <Border x:Name="MostWantedPanel"
-                            Background="#DE17151B" BorderBrush="#FF292531" BorderThickness="1" CornerRadius="6" Padding="16,14">
-                        <StackPanel>
-                            <Grid Margin="0,0,0,12">
-                                <TextBlock Text="MOST WANTED" FontFamily="Consolas" FontSize="11" Foreground="#FF868687" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center"/>
-                                <TextBlock x:Name="WantedRealmHolder" Text="—" FontFamily="Consolas" FontSize="11" FontWeight="Bold" Foreground="#FFE0483E" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Margin="28,0,0,0" VerticalAlignment="Stretch">
+                            <RadioButton x:Name="NavHome" Content="Home" Tag="Home" GroupName="Nav" IsChecked="True" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <RadioButton x:Name="NavNews" Content="News" Tag="News" GroupName="Nav" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <RadioButton x:Name="NavPatchNotes" Content="Patch Notes" Tag="PatchNotes" GroupName="Nav" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <RadioButton x:Name="NavAddons" Content="Addons" Tag="Addons" GroupName="Nav" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <RadioButton x:Name="NavSettings" Content="Settings" Tag="Settings" GroupName="Nav" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <RadioButton x:Name="NavAbout" Content="About" Tag="About" GroupName="Nav" Style="{StaticResource FwNavTab}" Checked="Nav_Checked" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
+                            <Button x:Name="ButtonMinimize" Style="{StaticResource FwWindowButton}" Content="–" Click="ButtonMinimize_Click" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Minimize"/>
+                            <Button x:Name="ButtonExit" Style="{StaticResource FwWindowButton}" Content="×" Margin="4,0,0,0" Click="ButtonExit_Click" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="Close"/>
+                        </StackPanel>
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                            <Button x:Name="ButtonCommunity" Content="Discord" Style="{StaticResource FwHeaderButton}" Click="ButtonCommunity_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <Button x:Name="ButtonVote" Content="Vote" Style="{StaticResource FwHeaderButton}" Click="ButtonVote_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <Button x:Name="ButtonDonate" Content="Donate" Style="{StaticResource FwHeaderButton}" Click="ButtonDonate_Click" WindowChrome.IsHitTestVisibleInChrome="True"/>
+                            <Button x:Name="ButtonReportBug" Style="{StaticResource FwHeaderButton}" BorderBrush="{StaticResource Fw.Red}" Click="ButtonReportBug_Click" WindowChrome.IsHitTestVisibleInChrome="True">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Fw.Red}" StrokeThickness="2" Margin="0,0,6,0" VerticalAlignment="Center"
+                                          Data="M8 2l1.5 2.5M16 2l-1.5 2.5M9 7h6a3 3 0 0 1 3 3v4a6 6 0 0 1-12 0v-4a3 3 0 0 1 3-3zM2 13h4M18 13h4M3 20l3.5-2M21 20l-3.5-2M12 10v10"/>
+                                    <TextBlock Text="Report Bug" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <!--version, small, next to the links-->
+                        <TextBlock DockPanel.Dock="Right" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{StaticResource Fw.TextFaint}" FontFamily="{StaticResource FwMono}" FontSize="11"><Run Text="v"/><Run x:Name="VersionHolder" Text="0.x"/></TextBlock>
+                    </DockPanel>
+                </Border>
+
+                <!--PAGES-->
+                <Grid Grid.Row="1" x:Name="PagesHost">
+
+                    <!--================ HOME ================-->
+                    <Grid x:Name="PageHome" Margin="24,18,20,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="926"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="290"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!--left: hero (news slides from the server) + realms-->
+                        <StackPanel Grid.Row="0" Grid.Column="0">
+                            <Grid Height="236">
+                                <Grid.Clip>
+                                    <RectangleGeometry Rect="0,0,926,236" RadiusX="10" RadiusY="10"/>
+                                </Grid.Clip>
+                                <Rectangle Fill="#FF100C10"/>
+                                <Grid x:Name="ArtworkBackgroundGrid">
+                                    <Grid.Background>
+                                        <ImageBrush x:Name="ArtworkBackgroundHolder" Stretch="UniformToFill" AlignmentX="Right" AlignmentY="Center"/>
+                                    </Grid.Background>
+                                </Grid>
+                                <Rectangle IsHitTestVisible="False">
+                                    <Rectangle.Fill>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#EB0E0D10" Offset="0"/>
+                                            <GradientStop Color="#BF0E0D10" Offset="0.45"/>
+                                            <GradientStop Color="#1A0E0D10" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.Fill>
+                                </Rectangle>
+                                <Border BorderBrush="{StaticResource Fw.Line}" BorderThickness="1" CornerRadius="10" IsHitTestVisible="False"/>
+                                <StackPanel x:Name="spSlideDetails" Orientation="Vertical" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="32,20,0,0" Width="600">
+                                    <TextBlock x:Name="SlideTagHolder" Text="NEWS" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.Red}"/>
+                                    <TextBlock x:Name="SlideTitleHolder" Text="Frostworn" FontSize="34" FontWeight="Bold" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="84" Margin="0,8,0,0" LineHeight="40" LineStackingStrategy="BlockLineHeight"/>
+                                    <TextBlock x:Name="SlideMetaHolder" Text="" FontSize="16" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0" Visibility="Collapsed"/>
+                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                        <Button x:Name="ButtonLearnMore" Content="Learn more" Style="{StaticResource FwGoldButton}" Click="ButtonLearnMore_Click"/>
+                                        <Button x:Name="ButtonAllNews" Content="All news" Style="{StaticResource FwHeaderButton}" BorderBrush="{StaticResource Fw.LineStrong}" Padding="18,9" Margin="10,0,0,0" Click="ButtonAllNews_Click"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <StackPanel x:Name="spSliderDots" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="27,0,0,10">
+                                    <Buttons:SliderDot/>
+                                    <Buttons:SliderDot IsEnabled="False"/>
+                                    <Buttons:SliderDot/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,16,12">
+                                    <Buttons:SliderControl x:Name="SlideButtonLeft" Width="30" Height="30" Style="{StaticResource FwArrowButton}" Content="❮" Click="SlideButtonLeft_Click"/>
+                                    <Buttons:SliderControl x:Name="SlideButtonRight" Width="30" Height="30" Style="{StaticResource FwArrowButton}" Content="❯" Margin="8,0,0,0" Click="SlideButtonRight_Click"/>
+                                </StackPanel>
                             </Grid>
-                            <StackPanel x:Name="spWantedRows">
-                                <Grid Margin="0,0,0,9">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                        <TextBlock Text="01" FontFamily="Consolas" FontSize="11" Foreground="#FF55525C" Width="18" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="Wanted1Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="#FFE0483E" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <TextBlock x:Name="Wanted1Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+
+                            <Grid Margin="0,14,0,10">
+                                <TextBlock Text="Our realms" FontSize="20" HorizontalAlignment="Left"/>
+                                <TextBlock Text="Raid reset every 3 days" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
+                            </Grid>
+                            <UniformGrid Columns="2">
+                                <ContentControl Style="{StaticResource FwPanel}" Margin="0,0,7,0" Padding="18,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Legacy x5" FontSize="22" FontWeight="Bold"/>
+                                        <TextBlock Text="Classic Wrath of the Lich King with AI companions and the full raid path to the Lich King." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock Text="x5 XP · Standard / HD client" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"/>
                                     </StackPanel>
-                                    <TextBlock x:Name="Wanted1Bounty" Text="" FontFamily="Consolas" FontSize="12.5" Foreground="#FFD9A441" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                </Grid>
-                                <Grid Margin="0,0,0,9">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                        <TextBlock Text="02" FontFamily="Consolas" FontSize="11" Foreground="#FF55525C" Width="18" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="Wanted2Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="#FFE0483E" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <TextBlock x:Name="Wanted2Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+                                </ContentControl>
+                                <ContentControl Style="{StaticResource FwPanel}" Margin="7,0,0,0" Padding="18,16">
+                                    <StackPanel>
+                                        <TextBlock Text="Chimera x5" FontSize="22" FontWeight="Bold"/>
+                                        <TextBlock Text="Classless: build your own hero from any spell and talent. Uses the classless client switch." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                        <TextBlock Text="x5 XP · Classless" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"/>
                                     </StackPanel>
-                                    <TextBlock x:Name="Wanted2Bounty" Text="" FontFamily="Consolas" FontSize="12.5" Foreground="#FFD9A441" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                </Grid>
-                                <Grid Margin="0,0,0,10">
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                                        <TextBlock Text="03" FontFamily="Consolas" FontSize="11" Foreground="#FF55525C" Width="18" VerticalAlignment="Center"/>
-                                        <TextBlock x:Name="Wanted3Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="#FFE0483E" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                                        <TextBlock x:Name="Wanted3Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+                                </ContentControl>
+                            </UniformGrid>
+                        </StackPanel>
+
+                        <!--right: server status + most wanted-->
+                        <StackPanel x:Name="StatusSidebar" Grid.Row="0" Grid.Column="2">
+                            <ContentControl x:Name="ServerStatusPanel" Style="{StaticResource FwPanel}" Margin="0,0,0,14">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="SERVER STATUS" Style="{StaticResource FwPanelTitle}"/>
+                                        <Ellipse x:Name="StatusPulseDot" Width="8" Height="8" Fill="#FF868687" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,3,0,0"/>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <Ellipse x:Name="IccStatusDot" Width="6" Height="6" Fill="#FF868687" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Legacy x5" FontSize="14" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" FontFamily="{StaticResource FwMono}">
+                                            <Run x:Name="IccOnlineHolder" Text="—" Foreground="{StaticResource Fw.Green}"/><Run Text=" online" Foreground="{StaticResource Fw.Green}"/><Run x:Name="IccBotsHolder" Text="" FontSize="11" Foreground="{StaticResource Fw.TextFaint}"/>
+                                        </TextBlock>
+                                    </Grid>
+                                    <Grid Margin="0,0,0,10">
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                            <Ellipse x:Name="PrgStatusDot" Width="6" Height="6" Fill="#FF868687" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Chimera x5" FontSize="14" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="13" FontFamily="{StaticResource FwMono}">
+                                            <Run x:Name="PrgOnlineHolder" Text="—" Foreground="{StaticResource Fw.Green}"/><Run Text=" online" Foreground="{StaticResource Fw.Green}"/><Run x:Name="PrgBotsHolder" Text="" FontSize="11" Foreground="{StaticResource Fw.TextFaint}"/>
+                                        </TextBlock>
+                                    </Grid>
+                                    <Border BorderBrush="{StaticResource Fw.Track}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                                        <Grid>
+                                            <TextBlock x:Name="TotalOnlineHolder" Text="— real players" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Left"/>
+                                            <TextBlock x:Name="StatusRefreshedHolder" Text="connecting…" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Right"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </ContentControl>
+                            <ContentControl x:Name="MostWantedPanel" Style="{StaticResource FwPanel}">
+                                <StackPanel>
+                                    <Grid>
+                                        <TextBlock Text="MOST WANTED" Style="{StaticResource FwPanelTitle}" Foreground="{StaticResource Fw.Red}"/>
+                                        <TextBlock x:Name="WantedRealmHolder" Text="—" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.Red}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                                    </Grid>
+                                    <StackPanel x:Name="spWantedRows">
+                                        <Grid Margin="0,0,0,9">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                <TextBlock Text="01" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextFaint}" Width="18" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="Wanted1Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="{StaticResource Fw.Red}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock x:Name="Wanted1Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="Wanted1Bounty" Text="" FontFamily="{StaticResource FwMono}" FontSize="12.5" Foreground="{StaticResource Fw.Gold}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Grid Margin="0,0,0,9">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                <TextBlock Text="02" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextFaint}" Width="18" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="Wanted2Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="{StaticResource Fw.Red}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock x:Name="Wanted2Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="Wanted2Bounty" Text="" FontFamily="{StaticResource FwMono}" FontSize="12.5" Foreground="{StaticResource Fw.Gold}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <Grid Margin="0,0,0,10">
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                                <TextBlock Text="03" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextFaint}" Width="18" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="Wanted3Stars" Text="☆☆☆☆☆" FontSize="10" Foreground="{StaticResource Fw.Red}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                <TextBlock x:Name="Wanted3Name" Text="—" FontSize="14" VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                            <TextBlock x:Name="Wanted3Bounty" Text="" FontFamily="{StaticResource FwMono}" FontSize="12.5" Foreground="{StaticResource Fw.Gold}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
                                     </StackPanel>
-                                    <TextBlock x:Name="Wanted3Bounty" Text="" FontFamily="Consolas" FontSize="12.5" Foreground="#FFD9A441" HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                                </Grid>
+                                    <Border BorderBrush="{StaticResource Fw.Track}" BorderThickness="0,1,0,0" Padding="0,8,0,0">
+                                        <TextBlock x:Name="WantedFootHolder" Text="claim a bounty · kill on sight" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}"/>
+                                    </Border>
+                                </StackPanel>
+                            </ContentControl>
+                        </StackPanel>
+
+                        <!--bottom bar: download progress + game buttons (rebuilt as two client rows in phase 2)-->
+                        <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="-24,14,-20,0" Height="124">
+                            <Border Background="{StaticResource Fw.BarStrong}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,1,0,0"/>
+                            <Grid Margin="24,0,24,0">
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,22,0,0">
+                                    <TextBlock Text="{Binding Value, ElementName=DownloadBar, StringFormat=\{0:0.00\}%}" Foreground="{StaticResource Fw.Green}" FontWeight="Bold" FontSize="28" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="StatusHolder" Text="IN PROGRESS.." Margin="14,0,0,0" VerticalAlignment="Center" FontWeight="Bold"/>
+                                    <TextBlock x:Name="TipHolder" Text="Press the Start button to run the game." Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Fw.TextDim}"/>
+                                </StackPanel>
+                                <StackPanel x:Name="spDownloadStatus" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,64,0,0">
+                                    <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12"><Run x:Name="DownloadedHolder" Text="0.00KB"/><Run Text=" / "/><Run x:Name="TotalSizeHolder" Text="0.00KB"/><Run Text=" "/><Run x:Name="SpeedHolder" Text="(0.00 KB/S)" Foreground="{StaticResource Fw.TextDim}"/></TextBlock>
+                                </StackPanel>
+                                <ProgressBar x:Name="DownloadBar" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="640" Margin="0,0,0,22" Height="6"
+                                             Background="{StaticResource Fw.Track}" BorderBrush="{x:Null}" BorderThickness="0" Foreground="#FF21A642" Style="{DynamicResource ProgressBarStyle1}"/>
+
+                                <StackPanel x:Name="spGameButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                    <CheckBox x:Name="CheckBoxCache" VerticalAlignment="Center" Margin="0,0,15,0" Content=" Clear Cache" IsChecked="{Binding ClearCache, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxCache_Checked" Unchecked="CheckBoxCache_Unchecked"/>
+                                    <CheckBox x:Name="CheckBoxHD" VerticalAlignment="Center" Margin="0,0,15,0" Content=" HD Textures" IsChecked="{Binding HDTextures, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxHD_Checked" Unchecked="CheckBoxHD_Unchecked"/>
+                                    <Button x:Name="ButtonSettings" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonSettings_Click" MouseEnter="ButtonSettings_MouseEnter" MouseLeave="ButtonSettings_MouseLeave">
+                                        <Image Source="/FrostwornLauncher;component/Resources/gear_icon.png"/>
+                                    </Button>
+                                    <Button x:Name="ButtonCheckUpdates" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonCheckUpdates_Click" MouseEnter="ButtonCheckUpdates_MouseEnter" MouseLeave="ButtonCheckUpdates_MouseLeave">
+                                        <Image Source="/FrostwornLauncher;component/Resources/arrow_clockwise_icon.png"/>
+                                    </Button>
+                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+                                        <Button x:Name="ButtonHDClient" Content="Download HD Client" HorizontalAlignment="Center" Margin="0,0,0,8" Style="{DynamicResource HDClientButtonStyle}" Click="ButtonHDClient_Click"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="PlayButton" Style="{DynamicResource PlayButtonStyle}" Padding="46,14" Visibility="Visible" IsEnabled="False" Click="PlayButton_Click"/>
+                                            <Button x:Name="UpdateButton" Style="{DynamicResource UpdateButtonStyle}" Padding="46,14" Visibility="Collapsed" Click="UpdateButton_Click"/>
+                                            <Button x:Name="CancelUpdateButton" Style="{DynamicResource CancelUpdateButtonStyle}" Padding="46,14" Visibility="Collapsed" Click="CancelUpdateButton_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+
+                    <!--================ SCREENS BUILT IN LATER PHASES ================-->
+                    <Grid x:Name="PageNews" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <TextBlock Text="News" FontSize="26" FontWeight="Bold"/>
+                                <TextBlock Text="All news in one list. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
                             </StackPanel>
-                            <Border BorderBrush="#FF221F28" BorderThickness="0,1,0,0" Padding="0,8,0,0">
-                                <TextBlock x:Name="WantedFootHolder" Text="claim a bounty · kill on sight" FontFamily="Consolas" FontSize="10" Foreground="#FF55525C" HorizontalAlignment="Left"/>
-                            </Border>
-                        </StackPanel>
-                    </Border>
-                </StackPanel>
+                        </ContentControl>
+                    </Grid>
+                    <Grid x:Name="PagePatchNotes" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <TextBlock Text="Patch Notes" FontSize="26" FontWeight="Bold"/>
+                                <TextBlock Text="Changes to the realms and the client. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </ContentControl>
+                    </Grid>
+                    <Grid x:Name="PageAddons" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <TextBlock Text="Addons" FontSize="26" FontWeight="Bold"/>
+                                <TextBlock Text="Turn addons on or off for each realm. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </ContentControl>
+                    </Grid>
+                    <Grid x:Name="PageSettings" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <TextBlock Text="Settings" FontSize="26" FontWeight="Bold"/>
+                                <TextBlock Text="Game folders, graphics, display, sound, interface and maintenance. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                                <Button Content="Choose game folder" Style="{StaticResource FwGoldButton}" HorizontalAlignment="Left" Margin="0,18,0,0" Click="ButtonSettings_Click"/>
+                            </StackPanel>
+                        </ContentControl>
+                    </Grid>
+                    <Grid x:Name="PageAbout" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="112" Height="112" CornerRadius="10">
+                                        <Border.Background>
+                                            <ImageBrush ImageSource="/FrostwornLauncher;component/Resources/frostworn/logo.png" Stretch="UniformToFill"/>
+                                        </Border.Background>
+                                    </Border>
+                                    <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock Text="Frostworn Launcher" FontSize="26" FontWeight="Bold"/>
+                                        <TextBlock Text="Where Legends Awaken" Foreground="{StaticResource Fw.TextSoft}" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+                                <TextBlock Text="Credits for the background art and the full About screen come in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,18,0,0"/>
+                                <StackPanel Orientation="Horizontal" Margin="-8,18,0,0">
+                                    <Button x:Name="ButtonHome" Content="Website" Style="{StaticResource FwHeaderButton}" Click="ButtonHome_Click"/>
+                                    <Button x:Name="ButtonSocials" Content="Socials ▾" Style="{StaticResource FwHeaderButton}" Click="ButtonSocials_Click"/>
+                                    <Button x:Name="ButtonSupport" Content="Support" Style="{StaticResource FwHeaderButton}" Click="ButtonSupport_Click"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ContentControl>
+                        <Popups:Submenu_Popup x:Name="SocialsPopup" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,330,0,0" Visibility="Collapsed"/>
+                    </Grid>
+                    <Grid x:Name="PageReportBug" Visibility="Collapsed">
+                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
+                            <StackPanel>
+                                <TextBlock Text="Report a bug" FontSize="26" FontWeight="Bold"/>
+                                <TextBlock Text="This screen is not ready yet. Until then, report bugs in the game with the Bug Report addon: your report and a screenshot are sent to us." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </ContentControl>
+                    </Grid>
+                </Grid>
             </Grid>
-            <StackPanel Orientation="Horizontal" Margin="50,50,0,0" VerticalAlignment="Top">
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Image Source="/FrostwornLauncher;component/Resources/Oracle Lite Title Logo.png" Stretch="Uniform" Height="70" Width="70"/>
-                    <TextBlock Text="FROSTWORN" Foreground="White" FontSize="26" FontWeight="Bold" VerticalAlignment="Center" Margin="12,0,0,0" FontFamily="/FrostwornLauncher;component/Resources/Fonts/#Philosopher"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" Margin="50,0,0,0">
-                    <Button x:Name="ButtonHome" Content="HOME" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonHome_Click"/>
-                    <Button x:Name="ButtonSocials" Content="SOCIALS ⏷" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonSocials_Click"/>
-                    <Button x:Name="ButtonCommunity" Content="COMMUNITY" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonCommunity_Click"/>
-                    <Button x:Name="ButtonSupport" Content="SUPPORT" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonSupport_Click"/>
-                    <Button x:Name="ButtonDonate" Content="DONATE" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonDonate_Click"/>
-                    <Button x:Name="ButtonVote" Content="VOTE US" Style="{DynamicResource ButtonStyleNavbar}" Click="ButtonVote_Click"/>
-                </StackPanel>
-            </StackPanel>
-            <Popups:Submenu_Popup x:Name="SocialsPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="344,90,0,0" Visibility="Collapsed" />
-            <StackPanel x:Name="spGameButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,25,100">
-                <!--CACHE TOGGLE-->
-                <CheckBox x:Name="CheckBoxCache" VerticalAlignment="Center" Margin="0,0,15,0" Content=" Clear Cache" IsChecked="{Binding ClearCache, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxCache_Checked" Unchecked="CheckBoxCache_Unchecked"/>
-                <!--HD TOGGLE-->
-                <CheckBox x:Name="CheckBoxHD" VerticalAlignment="Center" Margin="0,0,15,0" Content=" HD Textures" IsChecked="{Binding HDTextures, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxHD_Checked" Unchecked="CheckBoxHD_Unchecked"/>
-                <!--SETTINGS BUTTON-->
-                <Button x:Name="ButtonSettings" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonSettings_Click" MouseEnter="ButtonSettings_MouseEnter" MouseLeave="ButtonSettings_MouseLeave">
-                    <Image Source="/FrostwornLauncher;component/Resources/gear_icon.png"/>
-                </Button>
-                <!--CHECK UPDATES BUTTON-->
-                <Button x:Name="ButtonCheckUpdates" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonCheckUpdates_Click" MouseEnter="ButtonCheckUpdates_MouseEnter" MouseLeave="ButtonCheckUpdates_MouseLeave">
-                    <Image Source="/FrostwornLauncher;component/Resources/arrow_clockwise_icon.png"/>
-                </Button>
-                <!--PLAY BUTTON + HD CLIENT DOWNLOAD BUTTON STACKED ABOVE IT-->
-                <StackPanel Orientation="Vertical" VerticalAlignment="Bottom">
-                    <!--HD CLIENT DOWNLOAD BUTTON-->
-                    <Button x:Name="ButtonHDClient" Content="Download HD Client" HorizontalAlignment="Center" Margin="0,0,0,10" Style="{DynamicResource HDClientButtonStyle}" Click="ButtonHDClient_Click"/>
-                    <StackPanel Orientation="Horizontal">
-                        <!--PLAY BUTTON-->
-                        <Button x:Name="PlayButton" Style="{DynamicResource PlayButtonStyle}" Visibility="Visible" IsEnabled="False" Click="PlayButton_Click"/>
-                        <!--UPDATE BUTTON-->
-                        <Button x:Name="UpdateButton" Style="{DynamicResource UpdateButtonStyle}" Visibility="Collapsed" Click="UpdateButton_Click"/>
-                        <!--CANCEL BUTTON-->
-                        <Button x:Name="CancelUpdateButton" Style="{DynamicResource CancelUpdateButtonStyle}" Visibility="Collapsed" Click="CancelUpdateButton_Click"/>
-                    </StackPanel>
-                </StackPanel>
-            </StackPanel>
-            <Popups:Mouseover_Popup x:Name="SettingsPopup" HorizontalAlignment="Left" Margin="957,468,0,0" VerticalAlignment="Top" Visibility="Collapsed"/>
-            <Popups:Mouseover_Popup x:Name="CheckUpdatesPopup" HorizontalAlignment="Left" Margin="1007,468,0,0" VerticalAlignment="Top" Visibility="Collapsed"/>
-            <!--DOWNLOADS-->
-            <Grid VerticalAlignment="Bottom" Height="80">
-                <StackPanel Orientation="Horizontal" Margin="25,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Top">
-                    <TextBlock Text="{Binding Value, ElementName=DownloadBar, StringFormat=\{0:0.00\}%}" Foreground="#FF21A843" FontWeight="Bold" FontSize="32" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="StatusHolder" Text="IN PROGRESS.." Margin="15,0,0,0" VerticalAlignment="Center" FontWeight="Bold"/>
-                    <TextBlock x:Name="TipHolder" Text="Press the Start button to run the game." Margin="15,0,0,0" VerticalAlignment="Center" FontWeight="Bold" Foreground="#FF868687"/>
-                </StackPanel>
-                <StackPanel x:Name="spDownloadStatus" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,11,25,0">
-                    <TextBlock FontWeight="Bold"><Run x:Name="DownloadedHolder" Text="0.00KB"/><Run Text=" "/><Run Text="/"/><Run Text=" "/><Run x:Name="TotalSizeHolder" Text="0.00KB"/><Run Text=" "/><Run x:Name="SpeedHolder" Text="(0.00 KB/S)" Foreground="#FF868687"/></TextBlock>
-                </StackPanel>
-                <ProgressBar x:Name="DownloadBar" VerticalAlignment="Bottom" Margin="25,0,25,20" Height="10" 
-                    Background="#3F404040" BorderBrush="{x:Null}" BorderThickness="0,0,0,0" Foreground="#FF21A642" Style="{DynamicResource ProgressBarStyle1}"/>
-            </Grid>
+
+            <!--snow in front of the content (near layer, added in code; never takes clicks)-->
+            <Grid x:Name="SnowFront" IsHitTestVisible="False"/>
+
+            <!--hover hints for the gear / refresh buttons (placed above the button in code)-->
+            <Popups:Mouseover_Popup x:Name="SettingsPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
+            <Popups:Mouseover_Popup x:Name="CheckUpdatesPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
+
             <Dialogs:Game_Finder_Dialog x:Name="GameFinderDialog" Visibility="Collapsed"/>
             <Dialogs:Application_Exit_Dialog x:Name="ExitDialog" Visibility="Collapsed"/>
             <Dialogs:Custom_MessageBox x:Name="CustomMsgBox" Visibility="Collapsed"/>
