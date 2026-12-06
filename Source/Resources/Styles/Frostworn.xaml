@@ -202,4 +202,73 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- Launcher 2.0 phase 2: realm card on Home (Legacy = gold accent, Chimera = red accent when chosen) -->
+    <Style x:Key="FwRealmCard" TargetType="{x:Type RadioButton}">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="{StaticResource Fw.Panel}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Fw.IceBorder}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type RadioButton}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="10">
+                        <Grid>
+                            <Rectangle RadiusX="10" RadiusY="10" Fill="{StaticResource Fw.FrostTile}" OpacityMask="{StaticResource Fw.FrostMask}" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="18,16"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Fw.LineStrong}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="Tag" Value="ICC"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Fw.Gold}"/>
+                            <Setter TargetName="bd" Property="Background" Value="#D1211C2B"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsChecked" Value="True"/>
+                                <Condition Property="Tag" Value="CHM"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Fw.Red}"/>
+                            <Setter TargetName="bd" Property="Background" Value="#D12A1719"/>
+                        </MultiTrigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Launcher 2.0 phase 2: small news card under the realms (Tag = link, content set in code) -->
+    <Style x:Key="FwNewsCard" TargetType="{x:Type Button}">
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="Background" Value="{StaticResource Fw.Panel}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource Fw.IceBorder}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type Button}">
+                    <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+                        <Grid>
+                            <Rectangle RadiusX="8" RadiusY="8" Fill="{StaticResource Fw.FrostTile}" OpacityMask="{StaticResource Fw.FrostMask}" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="16,10" HorizontalAlignment="Stretch" VerticalAlignment="Top"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource Fw.LineStrong}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
 </ResourceDictionary>

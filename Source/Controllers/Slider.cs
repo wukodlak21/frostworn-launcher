@@ -114,7 +114,7 @@ namespace Oracle_Lite.Controllers
                         mainWindow.SlideMetaHolder.Visibility = Visibility.Visible;
                     }
 
-                    mainWindow.RefreshWantedForTag(slide.Tag);
+                    // Launcher 2.0: Most Wanted now follows the realm chosen on Home (ShowWantedForRealm)
 
                 }
                 catch (Exception ex)

@@ -8,6 +8,7 @@
         xmlns:local="clr-namespace:Oracle_Lite"
         xmlns:properties="clr-namespace:Oracle_Lite.Properties"
         xmlns:Popups="clr-namespace:Oracle_Lite.Popups"
+        xmlns:Controls="clr-namespace:Oracle_Lite.Controls"
         mc:Ignorable="d" AllowsTransparency="True"
         WindowStartupLocation="CenterScreen" WindowStyle="None"
         ResizeMode="CanMinimize" RenderOptions.BitmapScalingMode="HighQuality"
@@ -102,7 +103,7 @@
                 <Grid Grid.Row="1" x:Name="PagesHost">
 
                     <!--================ HOME ================-->
-                    <Grid x:Name="PageHome" Margin="24,18,20,0">
+                    <Grid x:Name="PageHome" Margin="24,16,20,0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
@@ -113,7 +114,7 @@
                             <ColumnDefinition Width="290"/>
                         </Grid.ColumnDefinitions>
 
-                        <!--left: hero (news slides from the server) + realms-->
+                        <!--left: hero (news slides from the server), realm choice, latest news-->
                         <StackPanel Grid.Row="0" Grid.Column="0">
                             <Grid Height="236">
                                 <Grid.Clip>
@@ -156,28 +157,47 @@
                             </Grid>
 
                             <Grid Margin="0,14,0,10">
-                                <TextBlock Text="Our realms" FontSize="20" HorizontalAlignment="Left"/>
+                                <TextBlock Text="Choose your realm" FontSize="20" HorizontalAlignment="Left"/>
                                 <TextBlock Text="Raid reset every 3 days" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Right" VerticalAlignment="Bottom"/>
                             </Grid>
                             <UniformGrid Columns="2">
-                                <ContentControl Style="{StaticResource FwPanel}" Margin="0,0,7,0" Padding="18,16">
+                                <RadioButton x:Name="RealmLegacy" Tag="ICC" GroupName="Realm" Style="{StaticResource FwRealmCard}" Margin="0,0,7,0" Checked="Realm_Checked">
                                     <StackPanel>
-                                        <TextBlock Text="Legacy x5" FontSize="22" FontWeight="Bold"/>
+                                        <Grid>
+                                            <TextBlock Text="Legacy x5" FontSize="22" FontWeight="Bold"/>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Ellipse x:Name="RealmLegacyDot" Width="8" Height="8" Fill="#FF868687" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="RealmLegacyState" Text="…" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}"/>
+                                            </StackPanel>
+                                        </Grid>
                                         <TextBlock Text="Classic Wrath of the Lich King with AI companions and the full raid path to the Lich King." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                        <TextBlock Text="x5 XP · Standard / HD client" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"/>
+                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmLegacyPlayers" Text="—"/><Run Text=" players     x5 XP     Standard / HD"/></TextBlock>
                                     </StackPanel>
-                                </ContentControl>
-                                <ContentControl Style="{StaticResource FwPanel}" Margin="7,0,0,0" Padding="18,16">
+                                </RadioButton>
+                                <RadioButton x:Name="RealmChimera" Tag="CHM" GroupName="Realm" Style="{StaticResource FwRealmCard}" Margin="7,0,0,0" Checked="Realm_Checked">
                                     <StackPanel>
-                                        <TextBlock Text="Chimera x5" FontSize="22" FontWeight="Bold"/>
+                                        <Grid>
+                                            <TextBlock Text="Chimera x5" FontSize="22" FontWeight="Bold"/>
+                                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                <Ellipse x:Name="RealmChimeraDot" Width="8" Height="8" Fill="#FF868687" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="RealmChimeraState" Text="…" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}"/>
+                                            </StackPanel>
+                                        </Grid>
                                         <TextBlock Text="Classless: build your own hero from any spell and talent. Uses the classless client switch." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                        <TextBlock Text="x5 XP · Classless" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"/>
+                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmChimeraPlayers" Text="—"/><Run Text=" players     x5 XP     Classless"/></TextBlock>
                                     </StackPanel>
-                                </ContentControl>
+                                </RadioButton>
+                            </UniformGrid>
+
+                            <!--latest news: the first three slides from the server-->
+                            <UniformGrid x:Name="NewsCards" Columns="3" Margin="0,14,0,0">
+                                <Button x:Name="NewsCard1" Style="{StaticResource FwNewsCard}" Margin="0,0,7,0" Click="NewsCard_Click"/>
+                                <Button x:Name="NewsCard2" Style="{StaticResource FwNewsCard}" Margin="7,0,7,0" Click="NewsCard_Click"/>
+                                <Button x:Name="NewsCard3" Style="{StaticResource FwNewsCard}" Margin="7,0,0,0" Click="NewsCard_Click"/>
                             </UniformGrid>
                         </StackPanel>
 
-                        <!--right: server status + most wanted-->
+                        <!--right: server status, most wanted, community-->
                         <StackPanel x:Name="StatusSidebar" Grid.Row="0" Grid.Column="2">
                             <ContentControl x:Name="ServerStatusPanel" Style="{StaticResource FwPanel}" Margin="0,0,0,14">
                                 <StackPanel>
@@ -248,42 +268,43 @@
                                     </Border>
                                 </StackPanel>
                             </ContentControl>
+                            <ContentControl Style="{StaticResource FwPanel}" Margin="0,14,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="COMMUNITY" Style="{StaticResource FwPanelTitle}"/>
+                                    <TextBlock Text="Raid groups, guides, help and news on our Discord." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                                    <Button Content="Join Discord" Style="{StaticResource FwHeaderButton}" BorderBrush="{StaticResource Fw.LineStrong}" Margin="0" Padding="9" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="ButtonCommunity_Click"/>
+                                </StackPanel>
+                            </ContentControl>
                         </StackPanel>
 
-                        <!--bottom bar: download progress + game buttons (rebuilt as two client rows in phase 2)-->
-                        <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="-24,14,-20,0" Height="124">
+                        <!--bottom: the two game clients-->
+                        <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="-24,12,-20,0" Height="172">
                             <Border Background="{StaticResource Fw.BarStrong}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,1,0,0"/>
-                            <Grid Margin="24,0,24,0">
-                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,22,0,0">
-                                    <TextBlock Text="{Binding Value, ElementName=DownloadBar, StringFormat=\{0:0.00\}%}" Foreground="{StaticResource Fw.Green}" FontWeight="Bold" FontSize="28" VerticalAlignment="Center"/>
-                                    <TextBlock x:Name="StatusHolder" Text="IN PROGRESS.." Margin="14,0,0,0" VerticalAlignment="Center" FontWeight="Bold"/>
-                                    <TextBlock x:Name="TipHolder" Text="Press the Start button to run the game." Margin="14,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource Fw.TextDim}"/>
-                                </StackPanel>
-                                <StackPanel x:Name="spDownloadStatus" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,64,0,0">
-                                    <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12"><Run x:Name="DownloadedHolder" Text="0.00KB"/><Run Text=" / "/><Run x:Name="TotalSizeHolder" Text="0.00KB"/><Run Text=" "/><Run x:Name="SpeedHolder" Text="(0.00 KB/S)" Foreground="{StaticResource Fw.TextDim}"/></TextBlock>
-                                </StackPanel>
-                                <ProgressBar x:Name="DownloadBar" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="640" Margin="0,0,0,22" Height="6"
-                                             Background="{StaticResource Fw.Track}" BorderBrush="{x:Null}" BorderThickness="0" Foreground="#FF21A642" Style="{DynamicResource ProgressBarStyle1}"/>
+                            <StackPanel Margin="24,0" VerticalAlignment="Center">
+                                <Controls:ClientRow x:Name="RowStandard" Title="Standard client" Subtitle="Classic 3.3.5a graphics"/>
+                                <Controls:ClientRow x:Name="RowHD" Title="HD client" Subtitle="HD models, textures, effects" Margin="0,10,0,0"/>
+                            </StackPanel>
+                        </Grid>
 
-                                <StackPanel x:Name="spGameButtons" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
-                                    <CheckBox x:Name="CheckBoxCache" VerticalAlignment="Center" Margin="0,0,15,0" Content=" Clear Cache" IsChecked="{Binding ClearCache, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxCache_Checked" Unchecked="CheckBoxCache_Unchecked"/>
-                                    <CheckBox x:Name="CheckBoxHD" VerticalAlignment="Center" Margin="0,0,15,0" Content=" HD Textures" IsChecked="{Binding HDTextures, Source={x:Static properties:Settings.Default}}" Style="{DynamicResource CheckBoxStyle1}" Foreground="White" FlowDirection="RightToLeft" Checked="CheckBoxHD_Checked" Unchecked="CheckBoxHD_Unchecked"/>
-                                    <Button x:Name="ButtonSettings" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonSettings_Click" MouseEnter="ButtonSettings_MouseEnter" MouseLeave="ButtonSettings_MouseLeave">
-                                        <Image Source="/FrostwornLauncher;component/Resources/gear_icon.png"/>
-                                    </Button>
-                                    <Button x:Name="ButtonCheckUpdates" VerticalAlignment="Center" Margin="0,0,15,0" Width="35" Height="35" Style="{DynamicResource SettingsButtonStyle}" Click="ButtonCheckUpdates_Click" MouseEnter="ButtonCheckUpdates_MouseEnter" MouseLeave="ButtonCheckUpdates_MouseLeave">
-                                        <Image Source="/FrostwornLauncher;component/Resources/arrow_clockwise_icon.png"/>
-                                    </Button>
-                                    <StackPanel Orientation="Vertical" VerticalAlignment="Center">
-                                        <Button x:Name="ButtonHDClient" Content="Download HD Client" HorizontalAlignment="Center" Margin="0,0,0,8" Style="{DynamicResource HDClientButtonStyle}" Click="ButtonHDClient_Click"/>
-                                        <StackPanel Orientation="Horizontal">
-                                            <Button x:Name="PlayButton" Style="{DynamicResource PlayButtonStyle}" Padding="46,14" Visibility="Visible" IsEnabled="False" Click="PlayButton_Click"/>
-                                            <Button x:Name="UpdateButton" Style="{DynamicResource UpdateButtonStyle}" Padding="46,14" Visibility="Collapsed" Click="UpdateButton_Click"/>
-                                            <Button x:Name="CancelUpdateButton" Style="{DynamicResource CancelUpdateButtonStyle}" Padding="46,14" Visibility="Collapsed" Click="CancelUpdateButton_Click"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Grid>
+                        <!--The 1.x controls. Never shown: the download / update code still drives them, the client
+                            rows above read their state (RefreshClientRows) and press them (RowAction_*).-->
+                        <Grid x:Name="EngineHost" Visibility="Collapsed">
+                            <TextBlock x:Name="StatusHolder" Text=""/>
+                            <TextBlock x:Name="TipHolder" Text=""/>
+                            <StackPanel x:Name="spDownloadStatus">
+                                <TextBlock><Run x:Name="DownloadedHolder" Text=""/><Run x:Name="TotalSizeHolder" Text=""/><Run x:Name="SpeedHolder" Text=""/></TextBlock>
+                            </StackPanel>
+                            <ProgressBar x:Name="DownloadBar"/>
+                            <StackPanel x:Name="spGameButtons">
+                                <CheckBox x:Name="CheckBoxCache" IsChecked="{Binding ClearCache, Source={x:Static properties:Settings.Default}}" Checked="CheckBoxCache_Checked" Unchecked="CheckBoxCache_Unchecked"/>
+                                <CheckBox x:Name="CheckBoxHD" IsChecked="{Binding HDTextures, Source={x:Static properties:Settings.Default}}" Checked="CheckBoxHD_Checked" Unchecked="CheckBoxHD_Unchecked"/>
+                                <Button x:Name="ButtonSettings" Click="ButtonSettings_Click"/>
+                                <Button x:Name="ButtonCheckUpdates" Click="ButtonCheckUpdates_Click"/>
+                                <Button x:Name="ButtonHDClient" Content="Download HD Client" Click="ButtonHDClient_Click"/>
+                                <Button x:Name="PlayButton" Content="PLAY" IsEnabled="False" Click="PlayButton_Click"/>
+                                <Button x:Name="UpdateButton" Visibility="Collapsed" Click="UpdateButton_Click"/>
+                                <Button x:Name="CancelUpdateButton" Visibility="Collapsed" Click="CancelUpdateButton_Click"/>
+                            </StackPanel>
                         </Grid>
                     </Grid>
 
