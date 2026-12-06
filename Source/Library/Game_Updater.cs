@@ -34,6 +34,9 @@ namespace Oracle_Lite.Library
         private void OnStopped(AsyncCompletedEventArgs e) => StoppedEvent?.Invoke(this, e);
 
         private List<Newton_Workloader.GameFilesListResponse> DownloadList = new List<Newton_Workloader.GameFilesListResponse>();
+
+        /// <summary>Launcher 2.0: how many files the last check found to download.</summary>
+        public int FilesToDownload => DownloadList.Count;
         private WebClient updater = new WebClient();
         public Stopwatch SWSpeed = new Stopwatch();
         private DateTime WstartTime;
