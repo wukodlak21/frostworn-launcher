@@ -70,41 +70,45 @@ namespace Oracle_Lite.Library
                 Launcher launcherWindow = Application.Current.MainWindow as Launcher;
 
                 bool playingHD = IsHDClient();
+                string gamePath = Properties.Settings.Default.GamePath;
+                bool hdTextures = Properties.Settings.Default.HDTextures;
 
-                foreach (Newton_Workloader.GameFilesListResponse file in gameFilesList)
+                // Launcher 2.0 (06.12, live test: "checking files ide mnogo sporo"): the 1.x loop waited
+                // Task.Delay(5) per file - about 15 ms on Windows - and hashed on the UI thread, so ~4300 files
+                // took over a minute and the window stuttered. Same checks now run on a background thread;
+                // the file name on screen is refreshed ten times a second.
+                var progress = new Progress<string>(name => { if (launcherWindow != null) launcherWindow.StatusHolder.Text = $"CHECKING FILE {name}.."; });
+                IProgress<string> report = progress;
+                List<Newton_Workloader.GameFilesListResponse> found = await Task.Run(() =>
                 {
-                    // Launcher 1.1: the Classless set, the radio and the new addons built for the
-                    // standard client - skipped on the HD client.
-                    if (file.IsSDOnly && playingHD)
-                        continue;
-                    // Launcher 1.3: the same set built for the HD client (its own data, glue and
-                    // Wow.exe) - skipped on the standard client.
-                    if (file.IsHDOnly && !playingHD)
-                        continue;
-
-                    file.TargetPath = Properties.Settings.Default.GamePath + file.TargetPath;
-
-                    await Task.Delay(5);
-                    launcherWindow.StatusHolder.Text = $"CHECKING FILE {file.Name}..";
-
-                    if (!Properties.Settings.Default.HDTextures) // if hd textures is disabled
+                    var different = new List<Newton_Workloader.GameFilesListResponse>();
+                    var shown = Stopwatch.StartNew();
+                    foreach (Newton_Workloader.GameFilesListResponse file in gameFilesList)
                     {
-                        if (!file.IsHD) // if file is NOT hd texture, add to download list
+                        // Launcher 1.1: the Classless set, the radio and the new addons built for the
+                        // standard client - skipped on the HD client.
+                        if (file.IsSDOnly && playingHD)
+                            continue;
+                        // Launcher 1.3: the same set built for the HD client (its own data, glue and
+                        // Wow.exe) - skipped on the standard client.
+                        if (file.IsHDOnly && !playingHD)
+                            continue;
+                        // HD textures off: HD texture files are not checked at all (as in 1.x)
+                        if (!hdTextures && file.IsHD)
+                            continue;
+
+                        file.TargetPath = gamePath + file.TargetPath;
+                        if (shown.ElapsedMilliseconds >= 100)
                         {
-                            if (FileIsDifferentAsync(file))
-                            {
-                                DownloadList.Add(file);
-                            }
+                            report.Report(file.Name);
+                            shown.Restart();
                         }
-                    }
-                    else // if hd textures is enabled, adds any file to download list
-                    {
                         if (FileIsDifferentAsync(file))
-                        {
-                            DownloadList.Add(file);
-                        }
+                            different.Add(file);
                     }
-                }
+                    return different;
+                });
+                DownloadList.AddRange(found);
 
                 TotalSizeToDownload = DownloadList.Sum(item => item.Size);
 
