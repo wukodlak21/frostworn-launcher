@@ -90,6 +90,7 @@
                                     <Path Width="15" Height="15" Stretch="Uniform" Stroke="{StaticResource Fw.Red}" StrokeThickness="2" Margin="0,0,6,0" VerticalAlignment="Center"
                                           Data="M8 2l1.5 2.5M16 2l-1.5 2.5M9 7h6a3 3 0 0 1 3 3v4a6 6 0 0 1-12 0v-4a3 3 0 0 1 3-3zM2 13h4M18 13h4M3 20l3.5-2M21 20l-3.5-2M12 10v10"/>
                                     <TextBlock Text="Report Bug" VerticalAlignment="Center"/>
+                                    <Border x:Name="ReportBugBadge" Visibility="Collapsed" Width="9" Height="9" CornerRadius="5" Background="{StaticResource Fw.Gold}" Margin="7,0,0,0" VerticalAlignment="Center" ToolTip="The team answered one of your reports"/>
                                 </StackPanel>
                             </Button>
                         </StackPanel>
@@ -841,7 +842,8 @@
                         </ScrollViewer>
                         <Border Grid.Column="1" Background="{StaticResource Fw.Bar}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="1,0,0,0">
                             <DockPanel Margin="22,28,22,22">
-                                <TextBlock DockPanel.Dock="Top" Text="YOUR REPORTS" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.Gold}" Margin="0,0,0,12"/>
+                                <TextBlock x:Name="ReportMineHeader" DockPanel.Dock="Top" Text="YOUR REPORTS" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.Gold}"/>
+                                <TextBlock x:Name="ReportMineChecked" DockPanel.Dock="Top" Text="" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="0,4,0,12"/>
                                 <Border DockPanel.Dock="Bottom" Margin="0,12,0,0" Padding="14,12" CornerRadius="8" Background="#14D9A441" BorderBrush="#40D9A441" BorderThickness="1">
                                     <StackPanel>
                                         <TextBlock Text="In game?" FontSize="14" FontWeight="Bold"/>

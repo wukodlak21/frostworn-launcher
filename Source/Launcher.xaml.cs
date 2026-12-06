@@ -130,6 +130,7 @@ namespace Oracle_Lite
             else
                 _ = CheckForLauncherUpdate();   // no game yet: still offer a new launcher
             ShowWelcomeIfNeeded();              // phase 7c: first start
+            StartReportWatch();                // phase 8: live status of the player's bug reports
         }
 
         private void ServerStatusTimer_Tick(object sender, EventArgs e)
