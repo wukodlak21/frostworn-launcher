@@ -1,6 +1,26 @@
 {
   "server": [
     {
+      "title": "Seven legendary weapons",
+      "date": "2026-12-04",
+      "realm": "Legacy x5",
+      "intro": "The Frozen Throne has a new secret: seven legendary weapons in Icecrown Citadel.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "A quest chain in 25-player Icecrown Citadel. It starts with Archivist Thalanor at Light's Hammer."
+        },
+        {
+          "tag": "NEW",
+          "text": "Seven legendary weapons (item level 284), one for every class. You choose one at the end of the chain."
+        },
+        {
+          "tag": "NEW",
+          "text": "The achievement and title Legend of the Frozen Throne, and a Realm First! for each weapon."
+        }
+      ]
+    },
+    {
       "title": "Chimera x5 opens",
       "date": "2026-11-15",
       "realm": "Chimera x5",
@@ -160,6 +180,22 @@
     }
   ],
   "launcher": [
+    {
+      "title": "Launcher 1.4.1",
+      "date": "2026-12-06",
+      "realm": "Launcher",
+      "intro": "Small fixes.",
+      "notes": [
+        {
+          "tag": "FIX",
+          "text": "The Discord button opens a working invite again."
+        },
+        {
+          "tag": "FIX",
+          "text": "Most Wanted shows the real bounty: 50 gold per star."
+        }
+      ]
+    },
     {
       "title": "Launcher 1.4",
       "date": "2026-11-20",
