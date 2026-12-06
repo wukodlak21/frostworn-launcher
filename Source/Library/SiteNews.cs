@@ -19,7 +19,7 @@ namespace Oracle_Lite.Library
     /// </summary>
     internal static class SiteNews
     {
-        private const string PostsUrl = "https://frostworn.com/wp-json/wp/v2/posts?per_page=10&_fields=date,title,link,excerpt";
+        private const string PostsUrl = "https://frostworn.com/wp-json/wp/v2/posts?per_page=10&_fields=date,title,link,excerpt,_links,_embedded&_embed=wp:featuredmedia";
         private const string FeedUrl = "https://frostworn.com/feed/";
 
         internal class Post
@@ -28,6 +28,7 @@ namespace Oracle_Lite.Library
             public string Title;
             public string Link;
             public string Excerpt;
+            public string Image;        // featured image (large size), null when the post has none
 
             /// <summary>"04 DEC" - the date in the style of the approved mockup.</summary>
             public string ShortDate => Date == DateTime.MinValue ? "" : Date.ToString("dd MMM", CultureInfo.InvariantCulture).ToUpperInvariant();
@@ -90,6 +91,7 @@ namespace Oracle_Lite.Library
                         Title = Clean((string)item["title"]?["rendered"]),
                         Link = (string)item["link"],
                         Excerpt = Clean((string)item["excerpt"]?["rendered"]),
+                        Image = FeaturedImage(item),
                     });
                 }
             }
@@ -126,6 +128,20 @@ namespace Oracle_Lite.Library
                 list.Clear();
             }
             return list;
+        }
+
+        private static string FeaturedImage(JToken item)
+        {
+            try
+            {
+                JToken media = item["_embedded"]?["wp:featuredmedia"]?[0];
+                string url = (string)media?["media_details"]?["sizes"]?["large"]?["source_url"] ?? (string)media?["source_url"];
+                return IsWebLink(url) && url.StartsWith("https://frostworn.com/", StringComparison.OrdinalIgnoreCase) ? url : null;
+            }
+            catch
+            {
+                return null;
+            }
         }
 
         /// <summary>WordPress HTML -> plain text ("&#8217;", tags, "[&hellip;]").</summary>
