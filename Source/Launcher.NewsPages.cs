@@ -46,13 +46,14 @@ namespace Oracle_Lite
             NewsFeaturedTitle.Text = top.Title;
             NewsFeaturedText.Text = top.Excerpt;
             NewsFeaturedLink.Tag = top.Link;
-            if (top.Image != null)
+            // a post without a featured image gets the Icecrown artwork instead of an empty box
+            NewsFeaturedImage.Source = null;
             {
                 try
                 {
                     var image = new BitmapImage();
                     image.BeginInit();
-                    image.UriSource = new Uri(top.Image);
+                    image.UriSource = top.Image != null ? new Uri(top.Image) : new Uri("pack://application:,,,/FrostwornLauncher;component/Resources/frostworn/bg_icecrown.jpg");
                     image.DecodePixelWidth = 1120;
                     image.EndInit();
                     NewsFeaturedImage.Source = image;   // downloads in the background
