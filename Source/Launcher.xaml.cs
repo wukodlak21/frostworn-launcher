@@ -425,6 +425,8 @@ namespace Oracle_Lite
             Animations.FadeIn(shown, 250);
             SocialsPopup.Visibility = Visibility.Collapsed;
             currentPage = page;
+            if (page == "Settings")
+                RefreshGamePageIfShown();   // pick up what the game saved since last time
 
             // Keep the menu in step when a screen is opened from code (e.g. "All news").
             // Report Bug has no tab of its own, so no tab stays selected for it.

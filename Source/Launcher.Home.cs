@@ -41,7 +41,9 @@ namespace Oracle_Lite
         /// <summary>Called first thing in Window_Loaded.</summary>
         private void InitHome()
         {
+            PreviewKeyDown += GameSettings_PreviewKeyDown;   // push-to-talk key capture (Settings › Sound)
             ClientPaths.Migrate();
+            OpenGameSettings(settingsSub);                     // Settings opens on Graphics, like the mockup
 
             RowStandard.ChooseClicked += (s, e) => RowChoose(false);
             RowHD.ChooseClicked += (s, e) => RowChoose(true);

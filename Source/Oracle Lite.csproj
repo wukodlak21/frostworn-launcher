@@ -157,6 +157,11 @@
     <Compile Include="Library\Snowfall.cs" />
     <Compile Include="Library\ClientPaths.cs" />
     <Compile Include="Library\SiteNews.cs" />
+    <Compile Include="Launcher.GameSettings.cs">
+      <DependentUpon>Launcher.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Library\WtfConfig.cs" />
+    <Compile Include="Library\SystemLists.cs" />
     <Compile Include="Launcher.Settings.cs">
       <DependentUpon>Launcher.xaml</DependentUpon>
     </Compile>
@@ -237,6 +242,7 @@
     <Resource Include="Resources\frostworn\bg_saron.jpg" />
     <Resource Include="Resources\frostworn\bg_sindragosa.jpg" />
     <Resource Include="Resources\frostworn\frost.png" />
+    <Resource Include="Resources\frostworn\settings_spec.json" />
     <Resource Include="Resources\frostworn\logo.png" />
     <Resource Include="Resources\frostworn\snow_far.png" />
     <Resource Include="Resources\frostworn\snow_mid.png" />

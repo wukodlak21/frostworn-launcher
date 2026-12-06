@@ -343,12 +343,12 @@
                         <Border Background="{StaticResource Fw.Bar}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,0,1,0">
                             <StackPanel Margin="0,24,0,0">
                                 <TextBlock Text="GAME" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="16,0,16,10"/>
-                                <RadioButton x:Name="SetNavGraphics" Content="Graphics" Tag="Graphics" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavGraphics" Content="Graphics" Tag="Graphics" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" IsChecked="True" Checked="SettingsNav_Checked"/>
                                 <RadioButton x:Name="SetNavDisplay" Content="Display" Tag="Display" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                                 <RadioButton x:Name="SetNavSound" Content="Sound" Tag="Sound" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                                 <RadioButton x:Name="SetNavInterface" Content="Interface" Tag="Interface" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                                 <TextBlock Text="LAUNCHER" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="16,18,16,10"/>
-                                <RadioButton x:Name="SetNavFolder" Content="Game folder" Tag="Folder" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" IsChecked="True" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavFolder" Content="Game folder" Tag="Folder" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                                 <RadioButton x:Name="SetNavMaintenance" Content="Maintenance" Tag="Maintenance" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                                 <RadioButton x:Name="SetNavCredits" Content="About &amp; Credits" Tag="Credits" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                             </StackPanel>
@@ -356,7 +356,7 @@
 
                         <Grid x:Name="SettingsHost" Grid.Column="1">
                             <!--Game folder-->
-                            <ScrollViewer x:Name="SetFolder" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer x:Name="SetFolder" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
                                 <ScrollViewer.Resources>
                                     <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
                                 </ScrollViewer.Resources>
@@ -425,7 +425,50 @@
                                 </StackPanel>
                             </ScrollViewer>
 
-                            <!--parts of Settings that come in later phases (4: Graphics/Display/Sound/Interface, 6: Maintenance)-->
+                            <!--Launcher 2.0 phase 4: Graphics / Display / Sound / Interface, rows built in code from settings_spec.json-->
+                            <Grid x:Name="SetGame" Margin="40,20,40,16">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <DockPanel>
+                                    <Border DockPanel.Dock="Right" VerticalAlignment="Bottom" Background="#BD17151B" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="1" CornerRadius="8" Padding="3">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="GameClientSd" Content="Standard client" GroupName="GameClient" Style="{StaticResource FwSegmentTab}" Margin="0,0,2,0" Checked="GameClient_Checked"/>
+                                            <RadioButton x:Name="GameClientHd" Content="HD client" GroupName="GameClient" Style="{StaticResource FwSegmentTab}" Checked="GameClient_Checked"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <StackPanel Margin="0,0,20,0">
+                                        <TextBlock x:Name="GameTitle" Text="Graphics" FontSize="28" FontWeight="Bold"/>
+                                        <TextBlock x:Name="GameDesc" Text="" FontSize="14" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    </StackPanel>
+                                </DockPanel>
+                                <StackPanel x:Name="GamePresets" Grid.Row="1" Margin="0,14,0,0">
+                                    <TextBlock FontSize="14" Foreground="{StaticResource Fw.TextSoft}" Margin="0,0,0,8">
+                                        <Run Text="Quality preset &#xB7; "/><Run x:Name="GamePresetName" Text="Custom" Foreground="{StaticResource Fw.Gold}"/>
+                                    </TextBlock>
+                                    <UniformGrid x:Name="GamePresetGrid" Rows="1" Columns="5"/>
+                                </StackPanel>
+                                <ScrollViewer x:Name="GameRowsScroll" Grid.Row="2" Margin="0,8,0,0" VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+                                    <ScrollViewer.Resources>
+                                        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                                    </ScrollViewer.Resources>
+                                    <StackPanel x:Name="GameRows"/>
+                                </ScrollViewer>
+                                <Border Grid.Row="3" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <Button x:Name="GameReset" Content="Reset to defaults" Style="{StaticResource FwOutlineButton}" Height="42" Foreground="{StaticResource Fw.TextSoft}" Click="GameReset_Click"/>
+                                            <Button x:Name="GameApply" Content="Apply" Style="{StaticResource FwGoldButton}" Height="42" Padding="22,0" Click="GameApply_Click"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="GameNote" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,16,0"/>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+
+                            <!--parts of Settings that come in later phases (6: Maintenance)-->
                             <StackPanel x:Name="SetLater" Margin="40,24,40,24" Visibility="Collapsed">
                                 <TextBlock x:Name="SetLaterTitle" Text="Graphics" FontSize="28" FontWeight="Bold"/>
                                 <TextBlock Text="This part of the settings is coming in the next launcher update." FontSize="14" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,6,0,0"/>
