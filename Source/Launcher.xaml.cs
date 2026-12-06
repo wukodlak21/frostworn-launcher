@@ -127,12 +127,16 @@ namespace Oracle_Lite
             ButtonSettings.IsEnabled = true;
             if (ClientPaths.Valid(Properties.Settings.Default.GamePath))
                 CheckForUpdates();
+            else
+                _ = CheckForLauncherUpdate();   // no game yet: still offer a new launcher
+            ShowWelcomeIfNeeded();              // phase 7c: first start
         }
 
         private void ServerStatusTimer_Tick(object sender, EventArgs e)
         {
             secondsSinceStatusRefresh++;
             StatusRefreshedHolder.Text = $"refreshed {secondsSinceStatusRefresh}s ago";
+            TickNetworkNotice(StatusRefreshIntervalSeconds - secondsSinceStatusRefresh);
 
             if (secondsSinceStatusRefresh >= StatusRefreshIntervalSeconds)
             {
@@ -170,6 +174,8 @@ namespace Oracle_Lite
                 IccStatusDot.Fill = offlineBrush;
                 PrgStatusDot.Fill = offlineBrush;
                 UpdateRealmCards(null, null, false);
+                NoticeNetwork(false);
+                NoticeRealms(null, null);
                 return;
             }
 
@@ -187,6 +193,8 @@ namespace Oracle_Lite
             IccStatusDot.Fill = icc != null ? onlineBrush : offlineBrush;
             PrgStatusDot.Fill = prg != null ? onlineBrush : offlineBrush;
             UpdateRealmCards(icc, prg, true);
+            NoticeNetwork(true);
+            NoticeRealms(icc != null, prg != null);
         }
 
         public void RefreshWantedForTag(string slideTag)
@@ -254,8 +262,9 @@ namespace Oracle_Lite
         }
 
         /// <summary>
-        /// Checks if a new launcher version is available and auto-updates if so.
-        /// Downloads new exe, writes a batch updater, launches it, then exits.
+        /// Checks if a new launcher version is available. Launcher 2.0 phase 7c: asks first
+        /// ("A new launcher is ready", Later / Restart and update) instead of updating at once;
+        /// "Later" lasts until the launcher is started again.
         /// </summary>
         private async Task CheckForLauncherUpdate()
         {
@@ -267,6 +276,20 @@ namespace Oracle_Lite
                 string currentVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
                 if (response.Version == currentVersion) return;
 
+                if (!launcherUpdateLater)
+                    ShowUpdateOverlay(response);
+            }
+            catch
+            {
+                // Silent fail - launcher update is not critical
+            }
+        }
+
+        /// <summary>Downloads the new exe, writes a batch updater, launches it, then exits ("Restart and update").</summary>
+        private async Task InstallLauncherUpdate(Newton_Workloader.LauncherVersionResponse response)
+        {
+            try
+            {
                 StatusHolder.Text = "UPDATING LAUNCHER...";
                 TipHolder.Visibility = Visibility.Visible;
                 TipHolder.Text = $"New launcher version {response.Version} — please wait...";
@@ -280,7 +303,10 @@ namespace Oracle_Lite
                 {
                     IsPaused = () => false, // self-update isn't user-pausable
                     OnProgress = (totalRead, totalBytes, bytesPerSecond) =>
-                        DownloadBar.Value = (double)totalRead / totalBytes * 100
+                    {
+                        DownloadBar.Value = (double)totalRead / totalBytes * 100;
+                        ShowUpdateProgress(totalRead, totalBytes);
+                    }
                 };
                 await downloader.DownloadAsync(response.Url, updatePath, new FileInfo(launcherPath).Length);
 
@@ -314,7 +340,7 @@ namespace Oracle_Lite
             }
             catch
             {
-                // Silent fail — launcher update is not critical
+                UpdateFailed();   // phase 7c: say so in the update window, the old launcher keeps working
             }
         }
 
@@ -646,6 +672,7 @@ namespace Oracle_Lite
         private void OnGameUpdateStopped(object sender, AsyncCompletedEventArgs e)
         {
             MaintStopped();   // Launcher 2.0: a Maintenance check in progress ends here
+            repairFileCount = -1;
             isUpdating = false;
             DownloadBar.Value = 0;
             PlayButton.Visibility = Visibility.Collapsed;

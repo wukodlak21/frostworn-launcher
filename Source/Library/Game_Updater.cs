@@ -37,6 +37,8 @@ namespace Oracle_Lite.Library
 
         /// <summary>Launcher 2.0: how many files the last check found to download.</summary>
         public int FilesToDownload => DownloadList.Count;
+        /// <summary>Launcher 2.0 phase 7c: names of the files the last check found (for the Home notice).</summary>
+        public System.Collections.Generic.IEnumerable<string> FileNames => DownloadList.Select(f => f.Name);
         private WebClient updater = new WebClient();
         public Stopwatch SWSpeed = new Stopwatch();
         private DateTime WstartTime;

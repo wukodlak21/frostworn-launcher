@@ -11,6 +11,8 @@ namespace Oracle_Lite
         public Loading_Window()
         {
             InitializeComponent();
+            System.Version v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            SplashVersion.Text = $"v{v.Major}.{v.Minor}.{v.Build}.{v.Revision}";
         }
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)

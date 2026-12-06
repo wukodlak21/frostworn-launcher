@@ -173,6 +173,15 @@
     <Compile Include="Launcher.ReportBug.cs">
       <DependentUpon>Launcher.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Launcher.Notices.cs">
+      <DependentUpon>Launcher.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Launcher.UpdatePrompt.cs">
+      <DependentUpon>Launcher.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Launcher.Welcome.cs">
+      <DependentUpon>Launcher.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Library\PlayerCleanup.cs" />
     <Compile Include="Launcher.GameSettings.cs">
       <DependentUpon>Launcher.xaml</DependentUpon>

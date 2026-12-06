@@ -44,8 +44,8 @@ namespace Oracle_Lite
             else
             {
                 AboutNote.Foreground = (System.Windows.Media.Brush)FindResource("Fw.Gold");
-                AboutNote.Text = $"Version {response.Version} is available. The launcher updates and starts again by itself.";
-                await CheckForLauncherUpdate();
+                AboutNote.Text = $"Version {response.Version} is available.";
+                ShowUpdateOverlay(response);
             }
             AboutCheckUpdate.IsEnabled = true;
         }
