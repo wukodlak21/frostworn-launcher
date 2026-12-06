@@ -31,7 +31,7 @@ $slider =
         'tag'               => 'DISCORD',
         'title'             => 'New FAQ Bot & Raid Guides on Discord',
         'meta'              => '80+ topics answered instantly · 9 raid guides in #raid-guides',
-        'url'               => 'https://discord.gg/63KSeFK3B',
+        'url'               => 'https://discord.gg/AVWpj5gYhu',
     ],
     [
         'background_url'    => 'https://frostworn.com/vision_lite/assets/slides/slide4.png',

@@ -16,7 +16,7 @@ namespace Oracle_Lite.Popups
 
         private void ButtonDiscord_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start("https://discord.gg/63KSeFK3B");
+            Process.Start("https://discord.gg/AVWpj5gYhu");
 
             Visibility = Visibility.Collapsed;
         }
