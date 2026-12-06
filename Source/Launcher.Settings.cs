@@ -209,13 +209,17 @@ namespace Oracle_Lite
         /// <summary>Called at the end of every update check (from AfterUpdateCheck).</summary>
         private void SayCheckResult(bool updatesFound)
         {
+            if (!checkToastPending && !addonsCheckPending)
+                return;
+            string name = ClientPaths.IsHDFolder(S.GamePath) ? "HD client" : "Standard client";
+            string message = updatesFound
+                ? $"{name}: {gameUpdater.FilesToDownload} file(s) need to be downloaded ({Extensions.SizeSuffix(gameUpdater.TotalSizeToDownload, 1)}). Press Update on Home."
+                : $"{name}: all files are fine.";
+            SayAddonsCheckResult(updatesFound ? message : name + ": Frostworn addons and all other files are up to date.");
             if (!checkToastPending)
                 return;
             checkToastPending = false;
-            string name = ClientPaths.IsHDFolder(S.GamePath) ? "HD client" : "Standard client";
-            ShowFolderToast(updatesFound
-                ? $"{name}: {gameUpdater.FilesToDownload} file(s) need to be downloaded ({Extensions.SizeSuffix(gameUpdater.TotalSizeToDownload, 1)}). Press Update on Home."
-                : $"{name}: all files are fine.");
+            ShowFolderToast(message);
         }
 
         private void ShowFolderToast(string text)

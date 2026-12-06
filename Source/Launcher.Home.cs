@@ -622,6 +622,8 @@ namespace Oracle_Lite
                     Custom_MessageBox.Show(localeProblem, "Classless realm", MessageBoxButton.OK, MessageBoxImage.Warning);
 
                 WriteRealmToConfig(gamepath, SelectedRealmKey, setLocale: localeProblem == null);
+                // Launcher 2.0 phase 5: addons switched on the Addons screen, also for characters made since
+                AddonManager.ApplyRemembered(gamepath, ClientPaths.Same(gamepath, ClientPaths.HD), SelectedRealmKey, RealmName(SelectedRealmKey));
 
                 await Task.Delay(1200);
                 WindowState = WindowState.Minimized;

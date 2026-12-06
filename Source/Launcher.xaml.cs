@@ -427,6 +427,8 @@ namespace Oracle_Lite
             currentPage = page;
             if (page == "Settings")
                 RefreshGamePageIfShown();   // pick up what the game saved since last time
+            if (page == "Addons")
+                OpenAddons();               // folders and AddOns.txt are read again every time
 
             // Keep the menu in step when a screen is opened from code (e.g. "All news").
             // Report Bug has no tab of its own, so no tab stays selected for it.
