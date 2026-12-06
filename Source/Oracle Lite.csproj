@@ -152,6 +152,7 @@
     <Compile Include="Library\Animations.cs" />
     <Compile Include="Library\Snowfall.cs" />
     <Compile Include="Library\ClientPaths.cs" />
+    <Compile Include="Library\SiteNews.cs" />
     <Compile Include="Launcher.Home.cs">
       <DependentUpon>Launcher.xaml</DependentUpon>
     </Compile>
