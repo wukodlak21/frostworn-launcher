@@ -362,6 +362,7 @@ namespace Oracle_Lite
                 // Check for launcher self-update first
                 await CheckForLauncherUpdate();
 
+                gameUpdater.FullCheck = pendingRepair || maintActive;   // Repair / Maintenance: hash every file
                 updatesFound = await gameUpdater.UpdateList();
             }
             finally
