@@ -60,7 +60,7 @@ namespace Oracle_Lite
 
             FillNewsCards();
 
-            rowTimer.Tick += (s, e) => RefreshClientRows();
+            rowTimer.Tick += (s, e) => { RefreshClientRows(); RefreshFolderPage(); };
             rowTimer.Start();
             RefreshClientRows();
         }
@@ -468,53 +468,12 @@ namespace Oracle_Lite
             }
         }
 
-        private static string PickFolder(string description)
-        {
-            using (var fbd = new System.Windows.Forms.FolderBrowserDialog())
-            {
-                fbd.Description = description;
-                fbd.ShowNewFolderButton = true;
-                if (fbd.ShowDialog() != System.Windows.Forms.DialogResult.OK || string.IsNullOrWhiteSpace(fbd.SelectedPath))
-                    return null;
-                return fbd.SelectedPath;
-            }
-        }
-
         private void RowChoose(bool hd)
         {
-            if (AnyWork)
-                return;
-
-            string folder = PickFolder(hd ? "Select the folder of your Frostworn HD client (the one with Wow.exe)"
-                                          : "Select the folder of your World of Warcraft 3.3.5a client (the one with Wow.exe)");
-            if (folder == null)
-                return;
-
-            if (!ClientPaths.Valid(folder))
-            {
-                Custom_MessageBox.Show("Wow.exe was not found in that folder.\n\nPick the folder that has Wow.exe in it.",
-                    "Game not found", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            bool isHD = ClientPaths.IsHDFolder(folder);
-            if (isHD != hd)
-            {
-                Custom_MessageBox.Show(isHD
-                        ? "That folder holds the HD client, so it was added as your HD client."
-                        : "That folder holds the standard client, so it was added as your standard client.",
-                    "Game folder", MessageBoxButton.OK, MessageBoxImage.Information);
-            }
-
-            if (isHD) S.HDGamePath = folder; else S.StdGamePath = folder;
-            S.Save();
-
-            // make it the active client and check its files right away
-            MakeActive(folder);
-            CheckForUpdates();
+            _ = ChooseClientFolder(hd);   // Launcher.Settings.cs: in-launcher folder picker
         }
 
-        private void RowDownload(bool hd)
+        private async void RowDownload(bool hd)
         {
             Work work = CurrentWork(out bool workIsHD);
 
@@ -522,7 +481,7 @@ namespace Oracle_Lite
             if (work == Work.StdDownload && !hd) { CancelUpdateButton_Click(this, null); return; }
             if (work == Work.HDDownload && hd) { ButtonHDClient_Click(this, null); return; }
             if (work == Work.Update && workIsHD == hd) { CancelUpdateButton_Click(this, null); return; }
-            if (work != Work.None)
+            if (work != Work.None || FolderPicker.IsOpen)
                 return;
 
             string path = hd ? ClientPaths.HD : ClientPaths.Standard;
@@ -534,21 +493,21 @@ namespace Oracle_Lite
                 return;
             }
 
-            if (hd)
-            {
-                StartHDClientDownload(askExisting: false);
-                return;
-            }
-
-            if (ClientPaths.HasPausedDownload(S.GamePath))
+            if (!hd && ClientPaths.HasPausedDownload(S.GamePath))
             {
                 StartGameDownload();   // resumes the WoW_install.zip already there
                 return;
             }
 
-            string baseFolder = PickFolder("Choose where to install World of Warcraft 3.3.5a (about 17 GB free space needed).\nA \"Frostworn WoW 3.3.5a\" folder is made inside it.");
-            if (baseFolder == null)
+            string baseFolder = await PickInstallFolder(hd);
+            if (baseFolder == null || AnyWork)
                 return;
+
+            if (hd)
+            {
+                StartHDClientDownload(askExisting: false, installBase: baseFolder);
+                return;
+            }
             S.GamePath = baseFolder;
             S.Save();
             StartGameDownload();
@@ -592,6 +551,7 @@ namespace Oracle_Lite
         /// <summary>End of CheckForUpdates (updatesFound = the check found files to download).</summary>
         private void AfterUpdateCheck(bool updatesFound)
         {
+            SayCheckResult(updatesFound);
             if (updatesFound)
             {
                 verifiedPath = null;

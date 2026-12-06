@@ -333,14 +333,104 @@
                             </StackPanel>
                         </ContentControl>
                     </Grid>
+                    <!--================ SETTINGS (phase 3: side menu + Game folder) ================-->
                     <Grid x:Name="PageSettings" Visibility="Collapsed">
-                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
-                            <StackPanel>
-                                <TextBlock Text="Settings" FontSize="26" FontWeight="Bold"/>
-                                <TextBlock Text="Game folders, graphics, display, sound, interface and maintenance. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                                <Button Content="Choose game folder" Style="{StaticResource FwGoldButton}" HorizontalAlignment="Left" Margin="0,18,0,0" Click="ButtonSettings_Click"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="230"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Background="{StaticResource Fw.Bar}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,0,1,0">
+                            <StackPanel Margin="0,24,0,0">
+                                <TextBlock Text="GAME" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="16,0,16,10"/>
+                                <RadioButton x:Name="SetNavGraphics" Content="Graphics" Tag="Graphics" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavDisplay" Content="Display" Tag="Display" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavSound" Content="Sound" Tag="Sound" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavInterface" Content="Interface" Tag="Interface" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <TextBlock Text="LAUNCHER" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="16,18,16,10"/>
+                                <RadioButton x:Name="SetNavFolder" Content="Game folder" Tag="Folder" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" IsChecked="True" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavMaintenance" Content="Maintenance" Tag="Maintenance" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
+                                <RadioButton x:Name="SetNavCredits" Content="About &amp; Credits" Tag="Credits" GroupName="SettingsNav" Style="{StaticResource FwSideTab}" Checked="SettingsNav_Checked"/>
                             </StackPanel>
-                        </ContentControl>
+                        </Border>
+
+                        <Grid x:Name="SettingsHost" Grid.Column="1">
+                            <!--Game folder-->
+                            <ScrollViewer x:Name="SetFolder" VerticalScrollBarVisibility="Auto">
+                                <ScrollViewer.Resources>
+                                    <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                                </ScrollViewer.Resources>
+                                <StackPanel Margin="40,24,40,24">
+                                    <TextBlock Text="Game folder" FontSize="28" FontWeight="Bold"/>
+                                    <TextBlock Text="The launcher remembers both clients and checks each one before you play. Moved a client? Choose its new folder, nothing is downloaded again." FontSize="14" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                                    <ContentControl Style="{StaticResource FwPanel}" Padding="20,18" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="Standard client" FontSize="19" FontWeight="Bold"/>
+                                                    <TextBlock Text="Classic 3.3.5a graphics" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <Ellipse x:Name="FolderStdDot" Width="8" Height="8" Fill="#FFA9A7AE" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="FolderStdBadge" Text="NOT FOUND" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Text="Folder" FontSize="13" Foreground="{StaticResource Fw.TextDim}" Margin="0,12,0,6"/>
+                                            <TextBox x:Name="FolderStdPath" Style="{StaticResource FwPathBox}"/>
+                                            <DockPanel Margin="0,12,0,0">
+                                                <TextBlock x:Name="FolderStdNote" DockPanel.Dock="Right" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" VerticalAlignment="Center"/>
+                                                <WrapPanel>
+                                                    <Button x:Name="FolderStdChange" Content="Change…" Style="{StaticResource FwOutlineButton}" Click="FolderChange_Click" Tag="SD"/>
+                                                    <Button x:Name="FolderStdOpen" Content="Open folder" Style="{StaticResource FwOutlineButton}" Click="FolderOpen_Click" Tag="SD"/>
+                                                    <Button x:Name="FolderStdCheck" Content="Check files" Style="{StaticResource FwOutlineButton}" Click="FolderCheck_Click" Tag="SD"/>
+                                                    <Button x:Name="FolderStdChoose" Content="Already installed? Choose folder" Style="{StaticResource FwOutlineGoldButton}" Click="FolderChange_Click" Tag="SD"/>
+                                                    <Button x:Name="FolderStdDownload" Content="Download standard client" Style="{StaticResource FwOutlineButton}" Click="FolderDownload_Click" Tag="SD"/>
+                                                </WrapPanel>
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                    <ContentControl Style="{StaticResource FwPanel}" Padding="20,18" Margin="0,16,0,0">
+                                        <StackPanel>
+                                            <Grid>
+                                                <StackPanel>
+                                                    <TextBlock Text="HD client" FontSize="19" FontWeight="Bold"/>
+                                                    <TextBlock Text="HD models, textures, effects" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                                    <Ellipse x:Name="FolderHdDot" Width="8" Height="8" Fill="#FFA9A7AE" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock x:Name="FolderHdBadge" Text="NOT FOUND" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Text="Folder" FontSize="13" Foreground="{StaticResource Fw.TextDim}" Margin="0,12,0,6"/>
+                                            <TextBox x:Name="FolderHdPath" Style="{StaticResource FwPathBox}"/>
+                                            <DockPanel Margin="0,12,0,0">
+                                                <TextBlock x:Name="FolderHdNote" DockPanel.Dock="Right" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" VerticalAlignment="Center"/>
+                                                <WrapPanel>
+                                                    <Button x:Name="FolderHdChange" Content="Change…" Style="{StaticResource FwOutlineButton}" Click="FolderChange_Click" Tag="HD"/>
+                                                    <Button x:Name="FolderHdOpen" Content="Open folder" Style="{StaticResource FwOutlineButton}" Click="FolderOpen_Click" Tag="HD"/>
+                                                    <Button x:Name="FolderHdCheck" Content="Check files" Style="{StaticResource FwOutlineButton}" Click="FolderCheck_Click" Tag="HD"/>
+                                                    <Button x:Name="FolderHdChoose" Content="Already installed? Choose folder" Style="{StaticResource FwOutlineGoldButton}" Click="FolderChange_Click" Tag="HD"/>
+                                                    <Button x:Name="FolderHdDownload" Content="Download HD client" Style="{StaticResource FwOutlineButton}" Click="FolderDownload_Click" Tag="HD"/>
+                                                </WrapPanel>
+                                            </DockPanel>
+                                        </StackPanel>
+                                    </ContentControl>
+
+                                    <Border x:Name="FolderToast" HorizontalAlignment="Left" Margin="0,16,0,0" Padding="14,10" CornerRadius="8" Background="#E617151B" BorderBrush="#4DBEE1FF" BorderThickness="1" Visibility="Collapsed">
+                                        <TextBlock x:Name="FolderToastText" FontSize="14" TextWrapping="Wrap" MaxWidth="900"/>
+                                    </Border>
+                                    <TextBlock Text="Before every start the launcher clears the Cache folder of the client you play. Your settings, addons and screenshots are never touched." FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,16,0,0"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!--parts of Settings that come in later phases (4: Graphics/Display/Sound/Interface, 6: Maintenance)-->
+                            <StackPanel x:Name="SetLater" Margin="40,24,40,24" Visibility="Collapsed">
+                                <TextBlock x:Name="SetLaterTitle" Text="Graphics" FontSize="28" FontWeight="Bold"/>
+                                <TextBlock Text="This part of the settings is coming in the next launcher update." FontSize="14" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Grid>
                     </Grid>
                     <Grid x:Name="PageAbout" Visibility="Collapsed">
                         <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
@@ -385,6 +475,7 @@
             <Popups:Mouseover_Popup x:Name="CheckUpdatesPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
 
             <Dialogs:Game_Finder_Dialog x:Name="GameFinderDialog" Visibility="Collapsed"/>
+            <Dialogs:Folder_Picker x:Name="FolderPicker" Visibility="Collapsed"/>
             <Dialogs:Application_Exit_Dialog x:Name="ExitDialog" Visibility="Collapsed"/>
             <Dialogs:Custom_MessageBox x:Name="CustomMsgBox" Visibility="Collapsed"/>
         </Grid>

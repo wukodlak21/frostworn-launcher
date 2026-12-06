@@ -516,7 +516,7 @@ namespace Oracle_Lite
 
         private void ButtonSettings_Click(object sender, RoutedEventArgs e)
         {
-            GameFinderDialog.Show();
+            ShowSettings("Folder");   // Launcher 2.0: Settings > Game folder instead of the 1.x dialog
         }
 
         private void ButtonCheckUpdates_Click(object sender, RoutedEventArgs e)
@@ -539,7 +539,7 @@ namespace Oracle_Lite
             if (File.Exists(Path.Combine(Properties.Settings.Default.GamePath ?? "", "Wow.exe")))
                 await StartGame();
             else
-                GameFinderDialog.Show();
+                ShowSettings("Folder");
         }
 
         private void UpdateButton_Click(object sender, RoutedEventArgs e)
@@ -967,7 +967,7 @@ namespace Oracle_Lite
         /// flow if the player says they don't have it, or Browse didn't find
         /// Wow.exe in the folder they picked.
         /// </summary>
-        public void StartHDClientDownload(bool askExisting = true)
+        public void StartHDClientDownload(bool askExisting = true, string installBase = null)
         {
             MessageBoxResult haveIt = !askExisting ? MessageBoxResult.No : Custom_MessageBox.Show(
                 "The Frostworn HD Client isn't set up in this launcher yet.\n\nYES - I already have it downloaded somewhere, let me point you to the folder.\nNO - Download it now (~40 GB).",
@@ -1019,7 +1019,8 @@ namespace Oracle_Lite
                     return;
             }
 
-            string chosenFolder;
+            string chosenFolder = installBase;
+            if (chosenFolder == null)
             using (var fbd = new System.Windows.Forms.FolderBrowserDialog())
             {
                 fbd.Description = "Choose a folder to install the Frostworn HD Client";
