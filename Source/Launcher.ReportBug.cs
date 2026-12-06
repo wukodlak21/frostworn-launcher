@@ -55,7 +55,52 @@ namespace Oracle_Lite
             ReportField_TextChanged(null, null);
             ShowReportShots();
             ShowMyReports();
+            ReportBugBadge.Visibility = Visibility.Collapsed;
             _ = RefreshMyReportsAsync();
+        }
+
+        // ---------------- live status (owner 06.12: "svaka da bude live") ----------------
+
+        private System.Windows.Threading.DispatcherTimer reportWatch;
+        private int reportWatchTicks;
+        private DateTime reportsChecked;
+
+        /// <summary>
+        /// From the end of the start-up: the answers and status of the player's reports are fetched every minute while
+        /// Report Bug is open, every 5 minutes otherwise (the server updates them every 2 minutes). A change while the
+        /// player is elsewhere lights a gold dot on the Report Bug button; the changed report is highlighted.
+        /// </summary>
+        private void StartReportWatch()
+        {
+            if (reportWatch != null)
+                return;
+            reportWatchTicks = 4;   // first check one minute after the start
+            reportWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromMinutes(1) };
+            reportWatch.Tick += (s, e) =>
+            {
+                reportWatchTicks++;
+                if (currentPage == "ReportBug" || reportWatchTicks % 5 == 0)
+                    _ = RefreshMyReportsAsync();
+                else
+                    ShowReportsChecked();
+            };
+            reportWatch.Start();
+            ShowReportsChecked();
+        }
+
+        private void ShowReportsChecked()
+        {
+            int n = (ReportStore()["reports"] as JArray)?.Count ?? 0;
+            ReportMineHeader.Text = n > 0 ? $"YOUR REPORTS · {n} OF 30" : "YOUR REPORTS";
+            if (n == 0)
+                ReportMineChecked.Text = "";
+            else if (reportsChecked == DateTime.MinValue)
+                ReportMineChecked.Text = "Checking for answers…";
+            else
+            {
+                int min = (int)(DateTime.Now - reportsChecked).TotalMinutes;
+                ReportMineChecked.Text = "Live · checked " + (min < 1 ? "just now" : min == 1 ? "1 min ago" : min + " min ago");
+            }
         }
 
         /// <summary>Maintenance › "Send us a report with the launcher log": category Launcher, log attached.</summary>
@@ -453,7 +498,9 @@ namespace Oracle_Lite
             foreach (JObject r in reports)
             {
                 string status = ((string)r["status"] ?? "received").ToUpperInvariant();
-                Brush color = status == "FIXED" ? (Brush)FindResource("Fw.Green")
+                status = status == "RECEIVED" ? "OPEN" : status == "FIXED" ? "RESOLVED" : status;
+                bool fresh = (bool?)r["new"] == true;
+                Brush color = status == "RESOLVED" ? (Brush)FindResource("Fw.Green")
                     : status == "ANSWERED" || status == "IN PROGRESS" ? (Brush)FindResource("Fw.Gold")
                     : status == "CLOSED" ? (Brush)FindResource("Fw.TextDim")
                     : new SolidColorBrush(Color.FromRgb(0x7F, 0xB3, 0xE6));
@@ -481,11 +528,12 @@ namespace Oracle_Lite
                     Padding = new Thickness(14, 12, 14, 12),
                     Margin = new Thickness(0, 0, 0, 10),
                     CornerRadius = new CornerRadius(8),
-                    BorderBrush = (Brush)FindResource("Fw.IceBorder"),
+                    BorderBrush = fresh ? (Brush)FindResource("Fw.Gold") : (Brush)FindResource("Fw.IceBorder"),
                     BorderThickness = new Thickness(1),
                     Background = new SolidColorBrush(Color.FromArgb(0xBD, 0x17, 0x15, 0x1B))
                 });
             }
+            ShowReportsChecked();
         }
 
         private async Task RefreshMyReportsAsync()
@@ -512,10 +560,19 @@ namespace Oracle_Lite
                 }
             });
             if (answer == null)
+            {
+                ShowReportsChecked();
                 return;
-            bool changed = false;
+            }
+            reportsChecked = DateTime.Now;
+            bool changed = false, seen = currentPage == "ReportBug";
             foreach (JObject r in reports)
             {
+                if (seen && r["new"] != null)
+                {
+                    r.Remove("new");   // highlighted once on screen: no longer new
+                    changed = true;
+                }
                 if (answer[(string)r["code"]] is JObject now)
                 {
                     foreach (string key in new[] { "status", "reply" })
@@ -523,6 +580,7 @@ namespace Oracle_Lite
                         if ((string)now[key] != null && (string)r[key] != (string)now[key])
                         {
                             r[key] = (string)now[key];
+                            r["new"] = true;
                             changed = true;
                         }
                     }
@@ -531,8 +589,10 @@ namespace Oracle_Lite
             if (changed)
             {
                 SaveReportStore(store);
-                ShowMyReports();
+                if (!seen && reports.Any(r => (bool?)r["new"] == true))
+                    ReportBugBadge.Visibility = Visibility.Visible;
             }
+            ShowMyReports();
         }
     }
 }
