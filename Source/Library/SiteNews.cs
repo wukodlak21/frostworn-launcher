@@ -19,7 +19,7 @@ namespace Oracle_Lite.Library
     /// </summary>
     internal static class SiteNews
     {
-        private const string PostsUrl = "https://frostworn.com/wp-json/wp/v2/posts?per_page=10&_fields=date,title,link,excerpt,_links,_embedded&_embed=wp:featuredmedia";
+        private const string PostsUrl = "https://frostworn.com/wp-json/wp/v2/posts?per_page=10&_fields=date,title,link,excerpt,content,_links,_embedded&_embed=wp:featuredmedia";
         private const string FeedUrl = "https://frostworn.com/feed/";
 
         internal class Post
@@ -90,7 +90,7 @@ namespace Oracle_Lite.Library
                         Date = date,
                         Title = Clean((string)item["title"]?["rendered"]),
                         Link = (string)item["link"],
-                        Excerpt = Clean((string)item["excerpt"]?["rendered"]),
+                        Excerpt = Paragraphs((string)item["content"]?["rendered"]) ?? Clean((string)item["excerpt"]?["rendered"]),
                         Image = FeaturedImage(item),
                     });
                 }
@@ -144,6 +144,26 @@ namespace Oracle_Lite.Library
             }
         }
 
+        /// <summary>
+        /// Launcher 2.0 (live test 06.12): the WordPress excerpt glues headings into the sentences ("is out today.
+        /// Launcher 1.4.1 The Discord button…"). The text of the paragraphs only, about the first 60 words.
+        /// </summary>
+        private static string Paragraphs(string html)
+        {
+            if (string.IsNullOrEmpty(html))
+                return null;
+            var words = new List<string>();
+            foreach (Match m in Regex.Matches(html, @"<p[^>]*>(.*?)</p>", RegexOptions.Singleline | RegexOptions.IgnoreCase))
+            {
+                words.AddRange(Clean(m.Groups[1].Value).Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries));
+                if (words.Count >= 60)
+                    break;
+            }
+            if (words.Count == 0)
+                return null;
+            return words.Count > 60 ? string.Join(" ", words.Take(60)) + " …" : string.Join(" ", words);
+        }
+
         /// <summary>WordPress HTML -> plain text ("&#8217;", tags, "[&hellip;]").</summary>
         private static string Clean(string html)
         {
@@ -152,7 +172,8 @@ namespace Oracle_Lite.Library
             string text = Regex.Replace(html, "<[^>]+>", " ");
             text = WebUtility.HtmlDecode(text);
             text = text.Replace("[…]", "…").Replace("[...]", "…");
-            return Regex.Replace(text, @"\s+", " ").Trim();
+            text = Regex.Replace(text, @"\s+", " ");
+            return Regex.Replace(text, @" ([,.;:!?)])", "$1").Trim();   // "<strong>Legacy x5</strong>," left "x5 ,"
         }
 
         private static bool IsWebLink(string url)
