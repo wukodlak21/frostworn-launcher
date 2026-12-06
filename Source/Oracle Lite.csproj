@@ -183,6 +183,7 @@
       <DependentUpon>Launcher.xaml</DependentUpon>
     </Compile>
     <Compile Include="Library\PlayerCleanup.cs" />
+    <Compile Include="Library\HashCache.cs" />
     <Compile Include="Launcher.GameSettings.cs">
       <DependentUpon>Launcher.xaml</DependentUpon>
     </Compile>
