@@ -1,0 +1,220 @@
+{
+  "server": [
+    {
+      "title": "Chimera x5 opens",
+      "date": "2026-11-15",
+      "realm": "Chimera x5",
+      "intro": "Our new classless realm is live.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Classless realm: build your hero from any spell and any talent."
+        },
+        {
+          "tag": "NEW",
+          "text": "Crime & Bounty and the Most Wanted list on Chimera."
+        }
+      ]
+    },
+    {
+      "title": "Voice chat",
+      "date": "2026-11-12",
+      "realm": "All realms",
+      "intro": "Talk to your group without leaving the game.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Built-in voice chat for parties and raids, on Legacy x5 and Chimera x5."
+        },
+        {
+          "tag": "NEW",
+          "text": "AI companions never join voice channels, so only real players are in the call."
+        }
+      ]
+    },
+    {
+      "title": "AI companions stability",
+      "date": "2026-10-21",
+      "realm": "All realms",
+      "intro": "Fewer crashes, steadier raids.",
+      "notes": [
+        {
+          "tag": "FIX",
+          "text": "Several rare server crashes caused by companions in combat."
+        },
+        {
+          "tag": "IMPROVED",
+          "text": "Companions follow raid tactics more reliably."
+        }
+      ]
+    },
+    {
+      "title": "Icecrown Citadel fixes",
+      "date": "2026-09-06",
+      "realm": "Legacy x5",
+      "intro": "The Lich King encounter, fixed from your reports.",
+      "notes": [
+        {
+          "tag": "FIX",
+          "text": "Lich King: Val'kyr no longer fall through the floor."
+        },
+        {
+          "tag": "FIX",
+          "text": "Lich King: Vile Spirits now despawn correctly."
+        },
+        {
+          "tag": "FIX",
+          "text": "AI companions handle Necrotic Plague without crashing the instance."
+        }
+      ]
+    },
+    {
+      "title": "Raid lockouts",
+      "date": "2026-08-11",
+      "realm": "All realms",
+      "intro": "More raiding, less waiting.",
+      "notes": [
+        {
+          "tag": "IMPROVED",
+          "text": "Raid reset every 3 days on all raids."
+        }
+      ]
+    }
+  ],
+  "client": [
+    {
+      "title": "HD client update",
+      "date": "2026-12-04",
+      "realm": "HD client",
+      "intro": "A small update for the HD client, delivered by the launcher.",
+      "notes": [
+        {
+          "tag": "FIX",
+          "text": "Spell effects no longer cut off at the edge of the screen."
+        },
+        {
+          "tag": "FIX",
+          "text": "The realm button no longer covers the Authenticator field."
+        }
+      ]
+    },
+    {
+      "title": "Bug Report addon",
+      "date": "2026-11-20",
+      "realm": "Standard + HD",
+      "intro": "Tell us what went wrong without leaving the game.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Frostworn Bug Report addon: report a bug from inside the game."
+        }
+      ]
+    },
+    {
+      "title": "Frostworn Radio and voice chat",
+      "date": "2026-11-12",
+      "realm": "Standard + HD",
+      "intro": "Live radio in the game and your voice in raids.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Frostworn Radio: listen to live online radio stations while you play. Over 150 stations, from Balkan hits and folk to rock, techno and epic fantasy music, with its own volume control. The launcher installs everything the radio needs."
+        },
+        {
+          "tag": "NEW",
+          "text": "Voice chat works with your current client. Turn it on in Interface › Sound & Voice, then pick your microphone and a push-to-talk key."
+        }
+      ]
+    },
+    {
+      "title": "One client for both realms",
+      "date": "2026-11-12",
+      "realm": "Standard + HD",
+      "intro": "Switch between Legacy and Chimera from the login screen.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Classless realm / Standard realms button on the login screen. You type your password only once."
+        },
+        {
+          "tag": "NEW",
+          "text": "The Wanted addon is included: see who has a bounty on their head."
+        }
+      ]
+    },
+    {
+      "title": "Addon fixes",
+      "date": "2026-10-27",
+      "realm": "Standard + HD",
+      "intro": "Two addon errors gone.",
+      "notes": [
+        {
+          "tag": "FIX",
+          "text": "GearScore no longer shows a Lua error."
+        },
+        {
+          "tag": "FIX",
+          "text": "MultiBot no longer shows an error with Raidus Score."
+        }
+      ]
+    }
+  ],
+  "launcher": [
+    {
+      "title": "Launcher 1.4",
+      "date": "2026-11-20",
+      "realm": "Launcher",
+      "intro": "Better bug reports.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "The screenshot taken with an in-game bug report is sent to the team automatically."
+        }
+      ]
+    },
+    {
+      "title": "Launcher 1.3",
+      "date": "2026-11-17",
+      "realm": "Launcher",
+      "intro": "Classless for HD, smoother updates.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Classless realm support for the HD client."
+        },
+        {
+          "tag": "IMPROVED",
+          "text": "The launcher starts again by itself after updating."
+        }
+      ]
+    },
+    {
+      "title": "Launcher 1.2",
+      "date": "2026-11-15",
+      "realm": "Launcher",
+      "intro": "Ready for Chimera.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Chimera x5 in the realm status and the Most Wanted list."
+        }
+      ]
+    },
+    {
+      "title": "Launcher 1.1",
+      "date": "2026-11-11",
+      "realm": "Launcher",
+      "intro": "One client for both realms.",
+      "notes": [
+        {
+          "tag": "NEW",
+          "text": "Classless realm support for the Standard client."
+        },
+        {
+          "tag": "NEW",
+          "text": "Installs Frostworn Radio and everything it needs automatically."
+        }
+      ]
+    }
+  ]
+}

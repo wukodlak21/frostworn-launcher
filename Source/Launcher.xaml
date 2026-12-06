@@ -309,21 +309,95 @@
                     </Grid>
 
                     <!--================ SCREENS BUILT IN LATER PHASES ================-->
+                    <!--================ NEWS (phase 7: real posts from frostworn.com) ================-->
                     <Grid x:Name="PageNews" Visibility="Collapsed">
-                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
-                            <StackPanel>
-                                <TextBlock Text="News" FontSize="26" FontWeight="Bold"/>
-                                <TextBlock Text="All news in one list. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
-                            </StackPanel>
-                        </ContentControl>
+                        <Grid Margin="40,26,40,20">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="News" FontSize="28" FontWeight="Bold"/>
+                            <TextBlock x:Name="NewsEmpty" Grid.Row="1" Text="News could not be loaded. Check your internet connection, or read them on frostworn.com." FontSize="15" Foreground="{StaticResource Fw.TextSoft}" Margin="0,16,0,0" Visibility="Collapsed"/>
+                            <Grid x:Name="NewsBody" Grid.Row="1" Margin="0,16,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="560"/>
+                                    <ColumnDefinition Width="20"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Border BorderBrush="{StaticResource Fw.Line}" BorderThickness="1" CornerRadius="10" Background="{StaticResource Fw.PanelStrong}" ClipToBounds="True" VerticalAlignment="Top">
+                                    <StackPanel>
+                                        <Grid Height="260">
+                                            <Grid.Background>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                                    <GradientStop Color="#FF3A2E52" Offset="0"/>
+                                                    <GradientStop Color="#FF121016" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Grid.Background>
+                                            <Image x:Name="NewsFeaturedImage" Stretch="UniformToFill"/>
+                                            <Border HorizontalAlignment="Left" VerticalAlignment="Top" Margin="22,20,0,0" Padding="8,3" CornerRadius="4" Background="{StaticResource Fw.Gold}">
+                                                <TextBlock Text="FEATURED" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="#FF17151B"/>
+                                            </Border>
+                                        </Grid>
+                                        <StackPanel Margin="24,20,24,22">
+                                            <TextBlock x:Name="NewsFeaturedMeta" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}"/>
+                                            <TextBlock x:Name="NewsFeaturedTitle" Text="" FontSize="26" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                            <TextBlock x:Name="NewsFeaturedText" Text="" FontSize="15" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" LineHeight="22" Margin="0,10,0,0" MaxHeight="132" TextTrimming="WordEllipsis"/>
+                                            <Button x:Name="NewsFeaturedLink" Content="Read the full story →" HorizontalAlignment="Left" Margin="0,12,0,0" Cursor="Hand" Foreground="{StaticResource Fw.Gold}" FontSize="15" FontWeight="Bold" Click="NewsLink_Click">
+                                                <Button.Template>
+                                                    <ControlTemplate TargetType="{x:Type Button}">
+                                                        <ContentPresenter/>
+                                                    </ControlTemplate>
+                                                </Button.Template>
+                                            </Button>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                                <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto">
+                                    <ScrollViewer.Resources>
+                                        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                                    </ScrollViewer.Resources>
+                                    <StackPanel x:Name="NewsList"/>
+                                </ScrollViewer>
+                            </Grid>
+                        </Grid>
                     </Grid>
+                    <!--================ PATCH NOTES (phase 7: patchnotes.json from the launcher server) ================-->
                     <Grid x:Name="PagePatchNotes" Visibility="Collapsed">
-                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
-                            <StackPanel>
-                                <TextBlock Text="Patch Notes" FontSize="26" FontWeight="Bold"/>
-                                <TextBlock Text="Changes to the realms and the client. Coming in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="300"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Background="{StaticResource Fw.Bar}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,0,1,0">
+                            <DockPanel Margin="24,24,0,24">
+                                <StackPanel DockPanel.Dock="Top" Margin="0,0,16,14">
+                                    <TextBlock Text="Patch Notes" FontSize="28" FontWeight="Bold"/>
+                                    <Border Background="#BD17151B" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="1" CornerRadius="8" Padding="3" Margin="0,12,0,0" HorizontalAlignment="Left">
+                                        <StackPanel Orientation="Horizontal">
+                                            <RadioButton x:Name="PatchTabServer" Content="Server" Tag="server" GroupName="PatchTab" Style="{StaticResource FwSegmentTab}" Height="32" Margin="0,0,2,0" IsChecked="True" Checked="PatchTab_Checked"/>
+                                            <RadioButton x:Name="PatchTabClient" Content="Client" Tag="client" GroupName="PatchTab" Style="{StaticResource FwSegmentTab}" Height="32" Margin="0,0,2,0" Checked="PatchTab_Checked"/>
+                                            <RadioButton x:Name="PatchTabLauncher" Content="Launcher" Tag="launcher" GroupName="PatchTab" Style="{StaticResource FwSegmentTab}" Height="32" Checked="PatchTab_Checked"/>
+                                        </StackPanel>
+                                    </Border>
+                                </StackPanel>
+                                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,12,0">
+                                    <ScrollViewer.Resources>
+                                        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                                    </ScrollViewer.Resources>
+                                    <StackPanel x:Name="PatchList"/>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                        <ScrollViewer Grid.Column="1" VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer.Resources>
+                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                            </ScrollViewer.Resources>
+                            <StackPanel Margin="44,28,44,28" MaxWidth="860" HorizontalAlignment="Left">
+                                <TextBlock x:Name="PatchMeta" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.Gold}"/>
+                                <TextBlock x:Name="PatchTitle" Text="" FontSize="30" FontWeight="Bold" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <TextBlock x:Name="PatchIntro" Text="" FontSize="15" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <StackPanel x:Name="PatchNotesList" Margin="0,14,0,0"/>
                             </StackPanel>
-                        </ContentControl>
+                        </ScrollViewer>
                     </Grid>
                     <!--================ ADDONS (phase 5: per realm and client, built in code) ================-->
                     <Grid x:Name="PageAddons" Visibility="Collapsed">
@@ -610,28 +684,66 @@
                             </ScrollViewer>
                         </Grid>
                     </Grid>
+                    <!--================ ABOUT (phase 7: credits from the approved mockup) ================-->
                     <Grid x:Name="PageAbout" Visibility="Collapsed">
-                        <ContentControl Style="{StaticResource FwPanel}" Width="560" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="28,24">
-                            <StackPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <ScrollViewer.Resources>
+                                <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource FwScrollBar}"/>
+                            </ScrollViewer.Resources>
+                            <StackPanel Width="760" Margin="0,30,0,24" HorizontalAlignment="Center">
                                 <StackPanel Orientation="Horizontal">
-                                    <Border Width="112" Height="112" CornerRadius="10">
+                                    <Border Width="96" Height="96" CornerRadius="10">
                                         <Border.Background>
                                             <ImageBrush ImageSource="/FrostwornLauncher;component/Resources/frostworn/logo.png" Stretch="UniformToFill"/>
                                         </Border.Background>
                                     </Border>
                                     <StackPanel Margin="20,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="Frostworn Launcher" FontSize="26" FontWeight="Bold"/>
-                                        <TextBlock Text="Where Legends Awaken" Foreground="{StaticResource Fw.TextSoft}" Margin="0,6,0,0"/>
+                                        <TextBlock Text="Frostworn Launcher" FontSize="28" FontWeight="Bold"/>
+                                        <TextBlock x:Name="AboutVersion" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,6,0,0"/>
                                     </StackPanel>
                                 </StackPanel>
-                                <TextBlock Text="Credits for the background art and the full About screen come in a later step of Launcher 2.0." Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,18,0,0"/>
-                                <StackPanel Orientation="Horizontal" Margin="-8,18,0,0">
-                                    <Button x:Name="ButtonHome" Content="Website" Style="{StaticResource FwHeaderButton}" Click="ButtonHome_Click"/>
-                                    <Button x:Name="ButtonSocials" Content="Socials ▾" Style="{StaticResource FwHeaderButton}" Click="ButtonSocials_Click"/>
-                                    <Button x:Name="ButtonSupport" Content="Support" Style="{StaticResource FwHeaderButton}" Click="ButtonSupport_Click"/>
-                                </StackPanel>
+                                <TextBlock Text="The Frostworn Launcher keeps your World of Warcraft 3.3.5a client up to date, repairs broken files and gets you into Northrend with one click." FontSize="15" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,16,0,0"/>
+                                <ContentControl Style="{StaticResource FwPanel}" Padding="22,18" Margin="0,18,0,0">
+                                    <StackPanel>
+                                        <TextBlock Text="CREDITS" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.Gold}" Margin="0,0,0,12"/>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <TextBlock Text="CodebyVision (CyberMist2)" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="Author of Oracle-Lite, the launcher this one is built on. Thank you for sharing it and for allowing us to release it under the MIT License." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                            <Button Content="codebyvision.net" Tag="https://codebyvision.net/" Style="{StaticResource FwLinkButton}" Click="AboutLink_Click" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <TextBlock Text="Frostworn Team" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="Launcher development, the Frostworn realms, website and community." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                            <Button Content="frostworn.com" Tag="https://frostworn.com/" Style="{StaticResource FwLinkButton}" Click="AboutLink_Click" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <TextBlock Text="Philosopher font" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="Typeface by the Philosopher Project Authors, licensed under the SIL Open Font License 1.1." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                            <Button Content="View license" Tag="https://openfontlicense.org/open-font-license-official-text/" Style="{StaticResource FwLinkButton}" Click="AboutLink_Click" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <TextBlock Text="Newtonsoft.Json" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="JSON library by James Newton-King, licensed under the MIT License." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                            <Button Content="View license" Tag="https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md" Style="{StaticResource FwLinkButton}" Click="AboutLink_Click" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel Margin="0,0,0,14">
+                                            <TextBlock Text="Background artwork" FontSize="16" FontWeight="Bold"/>
+                                            <TextBlock Text="Sindragosa by Rose Miller · Icecrown Citadel by ellysworldofart · Frost wyrm over Icecrown by Unknown artist · Pit of Saron by Unknown artist. Northrend fan art, shown with thanks to the artists. All rights remain with them." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </ContentControl>
+                                <WrapPanel Margin="0,14,0,0">
+                                    <Button Content="Source code on GitHub" Tag="https://github.com/wukodlak21/frostworn-launcher" Style="{StaticResource FwOutlineButton}" Click="AboutLink_Click"/>
+                                    <Button Content="Privacy" Tag="https://github.com/wukodlak21/frostworn-launcher/blob/main/PRIVACY.md" Style="{StaticResource FwOutlineButton}" Click="AboutLink_Click"/>
+                                    <Button x:Name="AboutCheckUpdate" Content="Check for updates" Style="{StaticResource FwOutlineGoldButton}" Click="AboutCheckUpdate_Click"/>
+                                    <Button x:Name="ButtonHome" Content="Website" Style="{StaticResource FwOutlineButton}" Click="ButtonHome_Click"/>
+                                    <Button x:Name="ButtonSupport" Content="Support" Style="{StaticResource FwOutlineButton}" Click="ButtonSupport_Click"/>
+                                    <Button x:Name="ButtonSocials" Content="Socials ▾" Style="{StaticResource FwOutlineButton}" Click="ButtonSocials_Click"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="AboutNote" Text="" FontSize="13" Foreground="{StaticResource Fw.Green}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                                <TextBlock Text="World of Warcraft is a trademark of Blizzard Entertainment. Frostworn is a fan project and is not affiliated with or endorsed by Blizzard Entertainment." FontSize="12" Foreground="{StaticResource Fw.TextFaint}" TextWrapping="Wrap" Margin="0,18,0,0"/>
                             </StackPanel>
-                        </ContentControl>
+                        </ScrollViewer>
                         <Popups:Submenu_Popup x:Name="SocialsPopup" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="40,330,0,0" Visibility="Collapsed"/>
                     </Grid>
                     <Grid x:Name="PageReportBug" Visibility="Collapsed">
