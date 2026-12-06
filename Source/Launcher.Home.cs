@@ -632,6 +632,82 @@ namespace Oracle_Lite
         }
 
         /// <summary>Clears Cache (when the setting is on), writes the realm, starts Wow.exe.</summary>
+        // ---------------- back on the desktop after the game (owner 06.12) ----------------
+
+        private System.Windows.Threading.DispatcherTimer gameWatch;
+        private bool gameSeen;
+        private int gameGoneTicks;
+        private DateTime gameWatchStart;
+
+        /// <summary>
+        /// After PLAY the launcher waits in the taskbar. When no Wow.exe of either client runs any more, it comes back
+        /// to the desktop. 10 seconds of grace: switching the realm in the game restarts Wow.exe
+        /// (Frostworn-restart-*.bat), that must not bring the launcher up.
+        /// </summary>
+        private void WatchGameForExit()
+        {
+            gameSeen = false;
+            gameGoneTicks = 0;
+            gameWatchStart = DateTime.Now;
+            if (gameWatch == null)
+            {
+                gameWatch = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+                gameWatch.Tick += GameWatch_Tick;
+            }
+            gameWatch.Start();
+        }
+
+        private bool gameWatchBusy;
+
+        private async void GameWatch_Tick(object sender, EventArgs e)
+        {
+            if (gameWatchBusy)
+                return;
+            gameWatchBusy = true;
+            try
+            {
+                string std = ClientPaths.Standard, hd = ClientPaths.HD;
+                bool running = await Task.Run(() => (std != null && WtfConfig.IsGameRunning(std)) || (hd != null && WtfConfig.IsGameRunning(hd)));
+                if (running)
+                {
+                    gameSeen = true;
+                    gameGoneTicks = 0;
+                    return;
+                }
+                if (!gameSeen)
+                {
+                    if ((DateTime.Now - gameWatchStart).TotalSeconds > 90)
+                        gameWatch.Stop();   // the game never showed up (closed at once, blocked): nothing to wait for
+                    return;
+                }
+                if (++gameGoneTicks < 5)
+                    return;
+                gameWatch.Stop();
+                BringLauncherBack();
+            }
+            finally
+            {
+                gameWatchBusy = false;
+            }
+        }
+
+        private void BringLauncherBack()
+        {
+            try
+            {
+                Show();
+                if (WindowState == WindowState.Minimized)
+                    WindowState = WindowState.Normal;
+                Activate();
+                Topmost = true;    // Windows only lets a window jump to the front this way
+                Topmost = false;
+                Focus();
+            }
+            catch
+            {
+            }
+        }
+
         private async Task StartGame()
         {
             string gamepath = S.GamePath;
@@ -679,6 +755,7 @@ namespace Oracle_Lite
                     UseShellExecute = true,
                 });
                 await Task.Delay(1500);
+                WatchGameForExit();
             }
             catch (Exception ex)
             {
