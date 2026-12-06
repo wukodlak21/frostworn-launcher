@@ -1,0 +1,679 @@
+{
+ "note": "Launcher 2.0 phase 5: addons as shown on the Addons screen (texts from the approved mockup). folders: the first one is the main folder; \"X*\" = every folder starting with X that no earlier entry took. Folders not listed here show up under \"Your addons\".",
+ "addons": [
+  {
+   "id": "radio",
+   "name": "Frostworn Radio",
+   "desc": "Live online radio in the game: over 150 stations, with its own volume control.",
+   "tag": "FROSTWORN",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "FrostwornRadioLive"
+   ]
+  },
+  {
+   "id": "wanted",
+   "name": "Wanted",
+   "desc": "Crime and Bounty system: see who is wanted and the bounty on their head.",
+   "tag": "FROSTWORN",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "FrostwornWanted"
+   ]
+  },
+  {
+   "id": "bugreport",
+   "name": "Bug Report",
+   "desc": "Report a bug from the game, with your position and target filled in.",
+   "tag": "FROSTWORN",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "FrostwornBugReport"
+   ]
+  },
+  {
+   "id": "classless",
+   "name": "Classless Wildcard",
+   "desc": "Spell and talent picker for building your own class.",
+   "tag": "REQUIRED",
+   "realms": [
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "ClasslessWildcard"
+   ]
+  },
+  {
+   "id": "multibot",
+   "name": "MultiBot",
+   "desc": "Control your AI companions: invite, give orders, set roles and formations.",
+   "tag": "FROSTWORN",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "MultiBot"
+   ]
+  },
+  {
+   "id": "libs",
+   "name": "Libraries",
+   "desc": "Ace3, LibStub and CallbackHandler. Other addons need them.",
+   "tag": "REQUIRED",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Ace3",
+    "LibStub",
+    "CallbackHandler-1.0"
+   ]
+  },
+  {
+   "id": "maplibs",
+   "name": "Map libraries",
+   "desc": "Astrolabe and WDM. Map addons need them.",
+   "tag": "REQUIRED",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "!Astrolabe",
+    "WDM"
+   ]
+  },
+  {
+   "id": "allstats",
+   "name": "AllStats",
+   "desc": "All character stats in one window.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "AllStats"
+   ]
+  },
+  {
+   "id": "altminder",
+   "name": "AltMinder",
+   "desc": "Keeps track of your other characters.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "AltMinder"
+   ]
+  },
+  {
+   "id": "atlas",
+   "name": "Atlas",
+   "desc": "Maps of dungeons and raids.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Atlas",
+    "Atlas_*"
+   ]
+  },
+  {
+   "id": "atlasloot",
+   "name": "AtlasLoot",
+   "desc": "Loot tables of every boss.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "AtlasLoot",
+    "AtlasLoot_*",
+    "AtlasLootFu"
+   ]
+  },
+  {
+   "id": "auctioneer",
+   "name": "Auctioneer",
+   "desc": "Scans the Auction House and suggests prices.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Auc-Advanced",
+    "Auc-*",
+    "Stubby"
+   ]
+  },
+  {
+   "id": "auctionator",
+   "name": "Auctionator",
+   "desc": "Simple buying and selling on the Auction House.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Auctionator"
+   ]
+  },
+  {
+   "id": "bartender",
+   "name": "Bartender4",
+   "desc": "Move and resize your action bars.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Bartender4"
+   ]
+  },
+  {
+   "id": "blizzmove",
+   "name": "BlizzMove",
+   "desc": "Move the standard game windows.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "BlizzMove"
+   ]
+  },
+  {
+   "id": "carbonite",
+   "name": "Carbonite",
+   "desc": "Big map with quest guide and notes.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Carbonite"
+   ]
+  },
+  {
+   "id": "cooldowns",
+   "name": "Cooldowns",
+   "desc": "Cooldown numbers on your buttons.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Cooldowns"
+   ]
+  },
+  {
+   "id": "dbm",
+   "name": "Deadly Boss Mods",
+   "desc": "Boss warnings and timers for every raid and dungeon.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "DBM-Core",
+    "DBM-*"
+   ]
+  },
+  {
+   "id": "drdamage",
+   "name": "DrDamage",
+   "desc": "Spell damage and healing in tooltips.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "DrDamage"
+   ]
+  },
+  {
+   "id": "fishing",
+   "name": "FishingBuddy",
+   "desc": "Everything for fishing.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "FishingBuddy"
+   ]
+  },
+  {
+   "id": "gathermate",
+   "name": "GatherMate",
+   "desc": "Herb and ore nodes on the map.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "GatherMate",
+    "GatherMate_*"
+   ]
+  },
+  {
+   "id": "gatherer",
+   "name": "Gatherer",
+   "desc": "Gathering nodes, with a HUD.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Gatherer",
+    "Gatherer_*"
+   ]
+  },
+  {
+   "id": "gearscore",
+   "name": "GearScoreLite",
+   "desc": "Gear score of players and items in tooltips.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": true,
+   "folders": [
+    "GearScoreLite"
+   ]
+  },
+  {
+   "id": "handynotes",
+   "name": "HandyNotes",
+   "desc": "Map notes: trainers, vendors, city guide.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "HandyNotes",
+    "HandyNotes_*"
+   ]
+  },
+  {
+   "id": "healbot",
+   "name": "HealBot",
+   "desc": "Click healing on party and raid frames.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "HealBot"
+   ]
+  },
+  {
+   "id": "healium",
+   "name": "Healium",
+   "desc": "Simple healing frames.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Healium"
+   ]
+  },
+  {
+   "id": "icehud",
+   "name": "IceHUD",
+   "desc": "Health and mana around your character.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "IceHUD",
+    "IceHUD_*"
+   ]
+  },
+  {
+   "id": "spellid",
+   "name": "SpellID",
+   "desc": "Spell ID in tooltips.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "SpellID"
+   ]
+  },
+  {
+   "id": "mapster",
+   "name": "Mapster",
+   "desc": "Cleaner, movable world map.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Mapster"
+   ]
+  },
+  {
+   "id": "mbf",
+   "name": "MinimapButtonFrame",
+   "desc": "Collects minimap buttons in one place.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "MinimapButtonFrame",
+    "MinimapButtonFrame_*"
+   ]
+  },
+  {
+   "id": "moveanything",
+   "name": "MoveAnything",
+   "desc": "Move any part of the interface.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "MoveAnything"
+   ]
+  },
+  {
+   "id": "npcscan",
+   "name": "_NPCScan",
+   "desc": "Alerts you when a rare mob is near.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "_NPCScan"
+   ]
+  },
+  {
+   "id": "omen",
+   "name": "Omen",
+   "desc": "Threat meter.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Omen"
+   ]
+  },
+  {
+   "id": "onebag",
+   "name": "OneBag3",
+   "desc": "All your bags in one window.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "OneBag3"
+   ]
+  },
+  {
+   "id": "pallypower",
+   "name": "PallyPower",
+   "desc": "Blessing assignments for paladins.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "PallyPower"
+   ]
+  },
+  {
+   "id": "postal",
+   "name": "Postal",
+   "desc": "Faster mailbox, open all mail at once.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Postal"
+   ]
+  },
+  {
+   "id": "qdkp",
+   "name": "Quick DKP",
+   "desc": "DKP for raid guilds.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "QDKP_V2",
+    "QDKP2_*"
+   ]
+  },
+  {
+   "id": "questhelper",
+   "name": "QuestHelper",
+   "desc": "Shows where to go for your quests.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "QuestHelper"
+   ]
+  },
+  {
+   "id": "raidroll",
+   "name": "RaidRoll",
+   "desc": "Loot rolls and loot tracker for raids.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "RaidRoll",
+    "RaidRoll_*"
+   ]
+  },
+  {
+   "id": "recount",
+   "name": "Recount",
+   "desc": "Damage and healing meter.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Recount"
+   ]
+  },
+  {
+   "id": "savedinstances",
+   "name": "SavedInstances",
+   "desc": "Your raid lockouts on all characters.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "SavedInstances"
+   ]
+  },
+  {
+   "id": "selljunk",
+   "name": "SellJunk",
+   "desc": "Sells gray items at any vendor.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "SellJunk"
+   ]
+  },
+  {
+   "id": "setxpbar",
+   "name": "SetXpBar",
+   "desc": "More info on the experience bar.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "SetXpBar"
+   ]
+  },
+  {
+   "id": "sexycd",
+   "name": "SexyCooldown",
+   "desc": "Cooldowns on one moving bar.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "SexyCooldown"
+   ]
+  },
+  {
+   "id": "titan",
+   "name": "Titan Panel",
+   "desc": "Info bar: gold, bags, coordinates, clock and more.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "Titan",
+    "Titan*"
+   ]
+  },
+  {
+   "id": "whotaunted",
+   "name": "WhoTaunted",
+   "desc": "Tells the raid who taunted.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "WhoTaunted"
+   ]
+  },
+  {
+   "id": "zonelevel",
+   "name": "ZoneLevelInfo",
+   "desc": "Level range of each zone.",
+   "tag": "",
+   "realms": [
+    "legacy",
+    "chimera"
+   ],
+   "managed": false,
+   "folders": [
+    "ZoneLevelInfo"
+   ]
+  }
+ ]
+}

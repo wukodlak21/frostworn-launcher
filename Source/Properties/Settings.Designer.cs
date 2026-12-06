@@ -115,6 +115,18 @@ namespace Oracle_Lite.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string AddonChoices {
+            get {
+                return ((string)(this["AddonChoices"]));
+            }
+            set {
+                this["AddonChoices"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("ICC")]
         public string SelectedRealm {
             get {
