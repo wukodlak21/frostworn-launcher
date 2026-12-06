@@ -530,17 +530,12 @@ namespace Oracle_Lite
 
         private void ButtonCommunity_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start("https://discord.gg/63KSeFK3B");
+            Process.Start("https://discord.gg/AVWpj5gYhu");
         }
 
         private void ButtonSupport_Click(object sender, RoutedEventArgs e)
         {
             Process.Start("https://frostworn.com/#contact");
-        }
-
-        private void ButtonDonate_Click(object sender, RoutedEventArgs e)
-        {
-            Process.Start("https://frostworn.com/shop.php");
         }
 
         private void ButtonVote_Click(object sender, RoutedEventArgs e)
