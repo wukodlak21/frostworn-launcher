@@ -171,7 +171,7 @@
                                             </StackPanel>
                                         </Grid>
                                         <TextBlock Text="Classic Wrath of the Lich King with AI companions and the full raid path to the Lich King." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmLegacyPlayers" Text="—"/><Run Text=" players     x5 XP     Standard / HD"/></TextBlock>
+                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmLegacyPlayers" Text="— players"/><Run Text="     x5 XP     Standard / HD"/></TextBlock>
                                     </StackPanel>
                                 </RadioButton>
                                 <RadioButton x:Name="RealmChimera" Tag="CHM" GroupName="Realm" Style="{StaticResource FwRealmCard}" Margin="7,0,0,0" Checked="Realm_Checked">
@@ -184,7 +184,7 @@
                                             </StackPanel>
                                         </Grid>
                                         <TextBlock Text="Classless: build your own hero from any spell and talent. Uses the classless client switch." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmChimeraPlayers" Text="—"/><Run Text=" players     x5 XP     Classless"/></TextBlock>
+                                        <TextBlock FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" Margin="0,10,0,0"><Run x:Name="RealmChimeraPlayers" Text="— players"/><Run Text="     x5 XP     Classless"/></TextBlock>
                                     </StackPanel>
                                 </RadioButton>
                             </UniformGrid>

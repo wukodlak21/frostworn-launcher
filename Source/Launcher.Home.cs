@@ -1,5 +1,4 @@
-﻿using Oracle_Lite.Cache;
-using Oracle_Lite.Controls;
+﻿using Oracle_Lite.Controls;
 using Oracle_Lite.Dialogs;
 using Oracle_Lite.Library;
 using System;
@@ -106,21 +105,21 @@ namespace Oracle_Lite
                 dot.Fill = ClientRow.DimText;
                 state.Text = "UNKNOWN";
                 state.Foreground = ClientRow.DimText;
-                players.Text = "—";
+                players.Text = "— players";
             }
             else if (realm == null)
             {
                 dot.Fill = ClientRow.WarnText;
                 state.Text = "OFFLINE";
                 state.Foreground = ClientRow.WarnText;
-                players.Text = "0";
+                players.Text = "0 players";
             }
             else
             {
                 dot.Fill = ClientRow.ReadyText;
                 state.Text = "ONLINE";
                 state.Foreground = ClientRow.ReadyText;
-                players.Text = realm.Online.ToString("N0");
+                players.Text = realm.Online == 1 ? "1 player" : realm.Online.ToString("N0") + " players";
             }
         }
 
@@ -179,36 +178,45 @@ namespace Oracle_Lite
 
         // ---------------- latest news ----------------
 
-        private void FillNewsCards()
+        /// <summary>
+        /// The three newest REAL posts from the website (SiteNews), as in the mockup:
+        /// "04 DEC · NEWS" + title; click opens the post. Hidden when the site cannot be reached.
+        /// </summary>
+        private async void FillNewsCards()
+        {
+            NewsCards.Visibility = Visibility.Hidden;   // keeps its space; nothing shown until real posts arrive
+            var posts = await SiteNews.LatestAsync();
+            ShowNewsCards(posts);
+        }
+
+        private void ShowNewsCards(System.Collections.Generic.List<SiteNews.Post> posts)
         {
             var cards = new[] { NewsCard1, NewsCard2, NewsCard3 };
-            var slides = SliderCache.homeSliderResponses;
-            if (slides == null || slides.Count == 0)
+            if (posts == null || posts.Count == 0)
             {
-                NewsCards.Visibility = Visibility.Collapsed;
+                NewsCards.Visibility = Visibility.Hidden;
                 return;
             }
 
             for (int i = 0; i < cards.Length; i++)
             {
-                if (i >= slides.Count)
+                if (i >= posts.Count)
                 {
                     cards[i].Visibility = Visibility.Hidden;
                     continue;
                 }
-                var slide = slides[i];
+                var post = posts[i];
                 var panel = new StackPanel();
                 panel.Children.Add(new TextBlock
                 {
-                    Text = (slide.Tag ?? "").ToUpperInvariant(),
+                    Text = post.ShortDate.Length > 0 ? post.ShortDate + " · NEWS" : "NEWS",
                     FontFamily = (FontFamily)FindResource("FwMono"),
                     FontSize = 11,
                     Foreground = (Brush)FindResource("Fw.TextDim"),
-                    TextTrimming = TextTrimming.CharacterEllipsis,
                 });
                 panel.Children.Add(new TextBlock
                 {
-                    Text = slide.Title ?? "",
+                    Text = post.Title,
                     FontSize = 15,
                     Margin = new Thickness(0, 6, 0, 0),
                     TextWrapping = TextWrapping.Wrap,
@@ -218,9 +226,19 @@ namespace Oracle_Lite
                     MaxHeight = 40,
                 });
                 cards[i].Content = panel;
-                cards[i].Tag = slide.Url;
-                cards[i].ToolTip = slide.Title;
+                cards[i].Tag = post.Link;
+                cards[i].ToolTip = string.IsNullOrEmpty(post.Excerpt) ? post.Title : post.Title + Environment.NewLine + Environment.NewLine + Shorten(post.Excerpt, 240);
+                cards[i].Visibility = Visibility.Visible;
             }
+            NewsCards.Visibility = Visibility.Visible;
+        }
+
+        private static string Shorten(string text, int max)
+        {
+            if (text.Length <= max)
+                return text;
+            int cut = text.LastIndexOf(' ', max);
+            return text.Substring(0, cut > 0 ? cut : max) + "…";
         }
 
         private void NewsCard_Click(object sender, RoutedEventArgs e)
