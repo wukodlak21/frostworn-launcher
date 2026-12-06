@@ -277,6 +277,33 @@
                             </ContentControl>
                         </StackPanel>
 
+                        <!--phase 7c: one notice at a time (no internet, realm offline, disk space, files, repair done)-->
+                        <Border x:Name="HomeNotice" Grid.Row="0" Grid.Column="0" HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Margin="0,0,0,8"
+                                Panel.ZIndex="20" Visibility="Collapsed" CornerRadius="10" BorderThickness="1" Padding="20,14" BorderBrush="{StaticResource Fw.LineStrong}">
+                            <Border.Background>
+                                <SolidColorBrush Color="#F2141319"/>
+                            </Border.Background>
+                            <Border.Effect>
+                                <DropShadowEffect ShadowDepth="0" BlurRadius="18" Opacity="0.7" Color="Black"/>
+                            </Border.Effect>
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Content="✕" Style="{StaticResource FwLinkButton}" Foreground="{StaticResource Fw.TextDim}" FontSize="13" ToolTip="Close" VerticalAlignment="Top" Margin="16,0,0,0" Click="NoticeClose_Click"/>
+                                <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center" Margin="20,0,0,0">
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <Button x:Name="NoticeSecondary" Style="{StaticResource FwOutlineButton}" Height="40" Click="NoticeSecondary_Click"/>
+                                        <Button x:Name="NoticePrimary" Style="{StaticResource FwGoldButton}" Height="40" Padding="20,0" FontSize="14" Click="NoticePrimary_Click"/>
+                                    </StackPanel>
+                                    <TextBlock x:Name="NoticeHint" Text="" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.TextDim}" HorizontalAlignment="Right" Margin="0,6,0,0"/>
+                                </StackPanel>
+                                <StackPanel>
+                                    <TextBlock x:Name="NoticeTag" Text="" FontFamily="{StaticResource FwMono}" FontSize="11"/>
+                                    <TextBlock x:Name="NoticeTitle" Text="" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                                    <TextBlock x:Name="NoticeText" Text="" FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                    <StackPanel x:Name="NoticeItems" Margin="0,6,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
                         <!--bottom: the two game clients-->
                         <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="-24,12,-20,0" Height="172">
                             <Border Background="{StaticResource Fw.BarStrong}" BorderBrush="{StaticResource Fw.IceBorder}" BorderThickness="0,1,0,0"/>
@@ -841,7 +868,101 @@
             <Popups:Mouseover_Popup x:Name="SettingsPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
             <Popups:Mouseover_Popup x:Name="CheckUpdatesPopup" HorizontalAlignment="Left" VerticalAlignment="Top" Visibility="Collapsed" IsHitTestVisible="False"/>
 
-            <Dialogs:Game_Finder_Dialog x:Name="GameFinderDialog" Visibility="Collapsed"/>
+            <!--phase 7c: first start (approved mockup: Welcome)-->
+            <Grid x:Name="WelcomeOverlay" Visibility="Collapsed" Background="#E60B0A0D">
+                <Border Width="900" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource Fw.IceBorder}" Background="#F2141319" Padding="40,32">
+                    <StackPanel>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="I'll do this later" Style="{StaticResource FwLinkButton}" Foreground="{StaticResource Fw.TextDim}" Click="WelcomeLater_Click"/>
+                            <TextBlock Text="FIRST START" FontFamily="{StaticResource FwMono}" FontSize="12" Foreground="{StaticResource Fw.Gold}"/>
+                        </DockPanel>
+                        <TextBlock Text="Welcome to Frostworn" FontSize="32" FontWeight="Bold" Margin="0,6,0,0"/>
+                        <TextBlock Text="Three quick steps and you are ready for Northrend." FontSize="15" Foreground="{StaticResource Fw.TextSoft}" Margin="0,4,0,0"/>
+                        <StackPanel x:Name="WelcomeSteps" Orientation="Horizontal" Margin="0,22,0,0"/>
+                        <Border BorderBrush="{StaticResource Fw.Line}" BorderThickness="0,1,0,0" Margin="0,18,0,0"/>
+
+                        <Grid Margin="0,20,0,0" MinHeight="250">
+                            <StackPanel x:Name="WelcomeStep1">
+                                <TextBlock Text="Where should we install the game?" FontSize="20" FontWeight="Bold"/>
+                                <TextBlock Text="Pick a folder for a new install (a Frostworn game folder is made inside it), or point to an existing World of Warcraft 3.3.5a folder. We only download the files that are missing or outdated." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <TextBlock Text="Game folder" FontSize="13" Foreground="{StaticResource Fw.TextDim}" Margin="0,16,0,6"/>
+                                <DockPanel>
+                                    <Button DockPanel.Dock="Right" Content="Browse…" Style="{StaticResource FwOutlineButton}" Margin="10,0,0,0" Click="WelcomeBrowse_Click"/>
+                                    <TextBox x:Name="WelcomeFolder" Style="{StaticResource FwInput}" IsReadOnly="True" FontFamily="{StaticResource FwMono}"/>
+                                </DockPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <TextBlock x:Name="WelcomeFolderCheck" Text="" FontSize="14"/>
+                                    <TextBlock x:Name="WelcomeFreeSpace" Text="" FontSize="14" Foreground="{StaticResource Fw.TextDim}" Margin="24,0,0,0"/>
+                                </StackPanel>
+                                <Border Margin="0,16,0,0" Padding="14,10" CornerRadius="8" Background="#14D9A441" BorderBrush="#40D9A441" BorderThickness="1">
+                                    <TextBlock Text="Already have the game? Choose that folder and the launcher will check it and only fix what is needed." FontSize="13" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap"/>
+                                </Border>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeStep2" Visibility="Collapsed">
+                                <TextBlock Text="Choose your client" FontSize="20" FontWeight="Bold"/>
+                                <TextBlock Text="You can install both and switch any time. Each one has its own Download, Repair and Play." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <UniformGrid x:Name="WelcomeClients" Columns="2" Margin="-6,16,-6,0"/>
+                            </StackPanel>
+                            <StackPanel x:Name="WelcomeStep3" Visibility="Collapsed">
+                                <TextBlock Text="Two realms, one client" FontSize="20" FontWeight="Bold"/>
+                                <TextBlock Text="You do not have to choose now. Switch realms on the login screen any time." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <UniformGrid Columns="2" Margin="-6,16,-6,0">
+                                    <Border Margin="6" Padding="20,16" CornerRadius="10" BorderThickness="1" BorderBrush="#80D9A441" Background="#CC17151B">
+                                        <StackPanel>
+                                            <TextBlock Text="Legacy x5" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Fw.Gold}"/>
+                                            <TextBlock Text="Classic Wrath of the Lich King with AI companions, the full raid path, voice chat and live radio." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Margin="6" Padding="20,16" CornerRadius="10" BorderThickness="1" BorderBrush="#80E0483E" Background="#CC17151B">
+                                        <StackPanel>
+                                            <TextBlock Text="Chimera x5" FontSize="18" FontWeight="Bold" Foreground="{StaticResource Fw.Red}"/>
+                                            <TextBlock Text="Classless: take any spells and talents and build a hero no one else has." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </UniformGrid>
+                                <TextBlock FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,14,0,0">
+                                    <Run Text="No account yet? Create one for free on"/>
+                                    <Hyperlink Foreground="{StaticResource Fw.Gold}" Click="WelcomeSite_Click">frostworn.com</Hyperlink><Run Text=". The same account works on both realms."/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock x:Name="WelcomeError" Text="" FontSize="14" Foreground="{StaticResource Fw.Red}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        <DockPanel Margin="0,18,0,0">
+                            <Button x:Name="WelcomeBack" Content="Back" Style="{StaticResource FwOutlineButton}" Margin="0" Click="WelcomeBack_Click"/>
+                            <Button x:Name="WelcomeNext" Content="Next" Style="{StaticResource FwGoldButton}" Height="44" Padding="28,0" FontSize="15" HorizontalAlignment="Right" Click="WelcomeNext_Click"/>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!--phase 7c: a new launcher version (approved mockup: Update)-->
+            <Grid x:Name="UpdateOverlay" Visibility="Collapsed" Background="#CC0B0A0D">
+                <Border Width="640" HorizontalAlignment="Center" VerticalAlignment="Center" CornerRadius="12" BorderThickness="1" BorderBrush="{StaticResource Fw.IceBorder}" Background="#F7141319" Padding="34,28">
+                    <StackPanel>
+                        <TextBlock Text="A new launcher is ready" FontSize="26" FontWeight="Bold"/>
+                        <TextBlock x:Name="UpdateVersion" Text="" FontFamily="{StaticResource FwMono}" FontSize="13" Foreground="{StaticResource Fw.Gold}" Margin="0,6,0,0"/>
+                        <TextBlock Text="It takes a few seconds. The launcher restarts by itself and your game files stay as they are." FontSize="14" Foreground="{StaticResource Fw.TextSoft}" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                        <StackPanel x:Name="UpdateNewsBox" Margin="0,16,0,0">
+                            <TextBlock Text="WHAT’S NEW" FontFamily="{StaticResource FwMono}" FontSize="11" Foreground="{StaticResource Fw.TextDim}" Margin="0,0,0,8"/>
+                            <StackPanel x:Name="UpdateNews"/>
+                        </StackPanel>
+                        <Grid x:Name="UpdateProgressBox" Margin="0,16,0,0" Visibility="Collapsed">
+                            <Border Height="8" CornerRadius="4" Background="{StaticResource Fw.Track}" VerticalAlignment="Center"/>
+                            <Border x:Name="UpdateProgress" Height="8" CornerRadius="4" Background="{StaticResource Fw.Gold}" HorizontalAlignment="Left" Width="0" VerticalAlignment="Center"/>
+                        </Grid>
+                        <TextBlock x:Name="UpdateStatus" Text="" FontSize="13" Foreground="{StaticResource Fw.TextDim}" TextWrapping="Wrap" Margin="0,8,0,0" Visibility="Collapsed"/>
+                        <DockPanel Margin="0,20,0,0">
+                            <Button x:Name="UpdateNotesLink" Content="Full patch notes" Style="{StaticResource FwLinkButton}" FontSize="14" VerticalAlignment="Center" Click="UpdateNotes_Click"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="UpdateLater" Content="Later" Style="{StaticResource FwOutlineButton}" Click="UpdateLater_Click"/>
+                                <Button x:Name="UpdateNow" Content="Restart and update" Style="{StaticResource FwGoldButton}" Height="44" Padding="22,0" FontSize="15" Click="UpdateNow_Click"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
             <Dialogs:Folder_Picker x:Name="FolderPicker" Visibility="Collapsed"/>
             <Dialogs:Application_Exit_Dialog x:Name="ExitDialog" Visibility="Collapsed"/>
             <Dialogs:Custom_MessageBox x:Name="CustomMsgBox" Visibility="Collapsed"/>

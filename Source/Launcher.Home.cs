@@ -84,6 +84,7 @@ namespace Oracle_Lite
                 S.Save();
             }
             ShowWantedForRealm(key);
+            EvaluateRealmNotice();
         }
 
         /// <summary>Most Wanted follows the realm chosen on Home.</summary>
@@ -507,7 +508,14 @@ namespace Oracle_Lite
             string baseFolder = await PickInstallFolder(hd);
             if (baseFolder == null || AnyWork)
                 return;
+            ContinueDownload(hd, baseFolder);
+        }
 
+        /// <summary>Phase 7c: the drive must have room first (NOT ENOUGH SPACE notice otherwise).</summary>
+        private void ContinueDownload(bool hd, string baseFolder)
+        {
+            if (AnyWork || !EnoughSpace(hd, baseFolder, () => ContinueDownload(hd, baseFolder)))
+                return;
             if (hd)
             {
                 StartHDClientDownload(askExisting: false, installBase: baseFolder);
@@ -567,8 +575,7 @@ namespace Oracle_Lite
                 // no file list: nothing is "verified", but PLAY still works (as in 1.x) - the file
                 // server being down must not keep players out of the game
                 if (pendingRepair)
-                    Custom_MessageBox.Show("The file list could not be loaded from the server, so nothing was checked. Check your internet connection and try again.",
-                        "Repair", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    NoticeNoList();
                 pendingRepair = false;
                 StartPendingPlay();
                 return;
@@ -576,18 +583,25 @@ namespace Oracle_Lite
             if (updatesFound)
             {
                 verifiedPath = null;
+                if (pendingRepair)
+                {
+                    repairFileCount = gameUpdater.FilesToDownload;
+                    repairHD = ActiveIsHD;
+                }
                 if (pendingRepair || pendingPlayPath != null)
                     UpdateButton_Click(this, null);
+                else
+                    NoticeFiles();
                 pendingRepair = false;
                 return;
             }
+            HideNotice("files");
 
             verifiedPath = S.GamePath;
             if (pendingRepair)
             {
                 pendingRepair = false;
-                Custom_MessageBox.Show("All game files are fine - nothing needed to be repaired.",
-                    "Repair", MessageBoxButton.OK, MessageBoxImage.Information);
+                NoticeRepairDone(ActiveIsHD, 0);
             }
             StartPendingPlay();
         }
@@ -602,6 +616,10 @@ namespace Oracle_Lite
             }
             verifiedPath = S.GamePath;
             pendingRepair = false;
+            HideNotice("files");
+            if (repairFileCount >= 0)
+                NoticeRepairDone(repairHD, repairFileCount);
+            repairFileCount = -1;
             StartPendingPlay();
         }
 

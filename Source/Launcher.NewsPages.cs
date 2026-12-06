@@ -105,7 +105,10 @@ namespace Oracle_Lite
             ShowPatchNotes();
         }
 
-        private static JObject LoadPatchNotes()
+        private static JObject LoadPatchNotes() => LoadPatchNotes(true);
+
+        /// <param name="builtInFallback">false: only the file on the server (null without it).</param>
+        private static JObject LoadPatchNotes(bool builtInFallback)
         {
             try
             {
@@ -124,6 +127,8 @@ namespace Oracle_Lite
             catch
             {
             }
+            if (!builtInFallback)
+                return null;
             // No file on the server (yet) or no internet: the notes built into this launcher.
             try
             {
