@@ -181,6 +181,26 @@
   ],
   "launcher": [
     {
+      "title": "Launcher 2.0.1",
+      "date": "2026-12-10",
+      "realm": "Launcher",
+      "intro": "A security update.",
+      "notes": [
+        {
+          "tag": "IMPROVED",
+          "text": "Safer updates: the launcher and the game files are downloaded only from frostworn.com over a secure connection."
+        },
+        {
+          "tag": "IMPROVED",
+          "text": "Every downloaded game file is checked right away, and a damaged file is downloaded again."
+        },
+        {
+          "tag": "IMPROVED",
+          "text": "Game files are always written inside your game folder, and news links open only as web pages."
+        }
+      ]
+    },
+    {
       "title": "Launcher 2.0",
       "date": "2026-12-06",
       "realm": "Launcher",

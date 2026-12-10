@@ -97,6 +97,10 @@ namespace Oracle_Lite.Library
                         if (!hdTextures && file.IsHD)
                             continue;
 
+                        // Launcher 2.0.1: only HTTPS files from frostworn.com, written inside the game folder
+                        if (!SafePaths.IsTrustedDownload(file.Url) || SafePaths.ResolveInside(gamePath, file.TargetPath) == null)
+                            continue;
+
                         file.TargetPath = gamePath + file.TargetPath;
                         check.Add(file);
                     }
@@ -413,6 +417,39 @@ namespace Oracle_Lite.Library
 
                 OnStopped(e); // e.Error is already set (AsyncCompletedEventArgs' constructor is protected, so this is reused, not rebuilt)
                 return;
+            }
+
+            // Launcher 2.0.1: check every downloaded file against the SHA256 from the file list right away
+            // (before: only at the next check). A wrong file is removed and downloaded again like a failed one.
+            if (DownloadList.Count > 0 && !string.IsNullOrEmpty(DownloadList[0].Sha256))
+            {
+                string donePath = DownloadList[0].TargetPath;
+                string expected = DownloadList[0].Sha256;
+                bool good;
+                try { good = string.Equals(await Task.Run(() => ComputeSha256(donePath)), expected, StringComparison.OrdinalIgnoreCase); }
+                catch { good = false; }
+
+                if (!good)
+                {
+                    currentFileRetryCount++;
+                    try { if (File.Exists(donePath)) File.Delete(donePath); } catch { }
+
+                    if (currentFileRetryCount <= MaxFileRetries)
+                    {
+                        await Task.Delay(TimeSpan.FromSeconds(Math.Min(10, 2 * currentFileRetryCount)));
+                        Start(); // downloads DownloadList[0] again
+                        return;
+                    }
+
+                    currentFileRetryCount = 0;
+                    Custom_MessageBox.Show(
+                        $"{DownloadList[0].Name} did not pass the file check after several attempts.\n\nCheck your connection and press Update again to retry.",
+                        "Update Failed",
+                        MessageBoxButton.OK,
+                        MessageBoxImage.Error);
+                    OnStopped(new AsyncCompletedEventArgs(new InvalidDataException("checksum mismatch"), false, null));
+                    return;
+                }
             }
 
             currentFileRetryCount = 0;

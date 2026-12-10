@@ -273,6 +273,8 @@ namespace Oracle_Lite
             {
                 var response = await Api_Caller.LauncherVersionResponse();
                 if (response == null) return;
+                // Launcher 2.0.1: a launcher update is taken only over HTTPS from frostworn.com
+                if (!SafePaths.IsTrustedDownload(response.Url)) return;
 
                 string currentVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
                 if (response.Version == currentVersion) return;
@@ -291,6 +293,9 @@ namespace Oracle_Lite
         {
             try
             {
+                if (!SafePaths.IsTrustedDownload(response?.Url))
+                    throw new InvalidOperationException("untrusted launcher update address");
+
                 StatusHolder.Text = "UPDATING LAUNCHER...";
                 TipHolder.Visibility = Visibility.Visible;
                 TipHolder.Text = $"New launcher version {response.Version} — please wait...";
@@ -546,7 +551,11 @@ namespace Oracle_Lite
 
         private void ButtonLearnMore_Click(object sender, RoutedEventArgs e)
         {
-            Process.Start(ButtonLearnMore.Tag.ToString());
+            // Launcher 2.0.1: the slide link comes from the server - open it only as a web page
+            if (ButtonLearnMore.Tag is string url && SafePaths.IsWebLink(url, out Uri uri))
+            {
+                try { Process.Start(new ProcessStartInfo(uri.AbsoluteUri) { UseShellExecute = true }); } catch { }
+            }
         }
 
         private void ButtonSettings_Click(object sender, RoutedEventArgs e)
@@ -870,7 +879,9 @@ namespace Oracle_Lite
                             string rel = entry.FullName.Substring(topDir.Length);
                             if (string.IsNullOrEmpty(rel)) continue;
 
-                            string target = Path.Combine(installDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                            // Launcher 2.0.1: never write outside the install folder ("..", drive letters)
+                            string target = SafePaths.ResolveInside(installDir, rel);
+                            if (target == null) continue;
 
                             if (entry.FullName.EndsWith("/"))
                             {
@@ -1189,7 +1200,9 @@ namespace Oracle_Lite
                             string rel = entry.FullName.Substring(topDir.Length);
                             if (string.IsNullOrEmpty(rel)) continue;
 
-                            string target = Path.Combine(installDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                            // Launcher 2.0.1: never write outside the install folder ("..", drive letters)
+                            string target = SafePaths.ResolveInside(installDir, rel);
+                            if (target == null) continue;
 
                             if (entry.FullName.EndsWith("/"))
                             {
